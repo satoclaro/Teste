@@ -1,62 +1,864 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1424"><title>Leitor de Etiquetas Telecom</title>
-<style>
-:root{--bg:#08111f;--panel:#111e30;--panel2:#16263b;--text:#eaf1fa;--muted:#92a5bc;--accent:#4ba3ff;--accent2:#23d5a4;--line:#263850;--warn:#ffcc66}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -20%,#19375d 0,transparent 45%),var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text)}.wrap{max-width:1040px;margin:auto;padding:24px 16px 38px}.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#1689ff,#1bd4a6);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 30px #0a7ed555}.top h1{font-size:clamp(21px,4vw,30px);margin:0}.top p{margin:4px 0 0;color:var(--muted);font-size:14px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:linear-gradient(180deg,#132239,#101b2b);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 35px #0002}.card h2{font-size:17px;margin:0 0 14px}.capture{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid #34506f;background:#1b2c43;color:var(--text);padding:11px 14px;border-radius:12px;font-weight:650;cursor:pointer;transition:.15s}.btn:hover{transform:translateY(-1px);border-color:var(--accent)}.btn.primary{background:linear-gradient(135deg,#147df0,#17a6d7);border:0}.btn.green{background:#123d38;border-color:#246b5d}.btn.red{background:#40232c;border-color:#653344}.btn.small{padding:8px 10px;font-size:13px}.filehint{color:var(--muted);font-size:13px;margin:12px 0 0}.preview{margin-top:14px;background:#08101b;border:1px dashed #354c67;border-radius:14px;min-height:150px;display:grid;place-items:center;overflow:hidden;color:var(--muted);text-align:center;padding:10px}.preview img{max-width:100%;max-height:360px;object-fit:contain;border-radius:8px}.progress{height:7px;background:#26364a;border-radius:99px;margin-top:12px;overflow:hidden;display:none}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}.status{min-height:22px;font-size:13px;color:var(--muted);margin-top:8px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.field input{width:100%;background:#0a1525;border:1px solid #2c4058;border-radius:11px;padding:12px 42px 12px 12px;color:var(--text);font-size:15px;font-family:ui-monospace,monospace;outline:none}.field input:focus{border-color:var(--accent)}.fieldbox{position:relative}.copyhint{position:absolute;right:9px;top:50%;transform:translateY(-50%);color:#8da9c7;font-size:12px;pointer-events:none}.fields .field{min-width:0}.results-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.note{border-left:3px solid var(--warn);padding:9px 11px;background:#2a2519;color:#c8b68b;font-size:12px;border-radius:7px;margin-top:12px}.history{margin-top:18px}.history-header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.history-list{display:grid;gap:9px;margin-top:13px}.entry{background:#0a1626;border:1px solid #27394f;border-radius:13px;padding:12px}.entrytop{display:flex;justify-content:space-between;gap:12px;align-items:start}.entrytop strong{font-size:14px}.entrytop small{color:var(--muted)}.entrymeta{font-size:12px;color:var(--muted);margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.entrybuttons{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.empty{color:var(--muted);text-align:center;padding:16px;font-size:13px}.foot{text-align:center;color:#70859e;font-size:12px;margin:24px 0 0}.foot b{color:#a6bdd6;font-weight:500}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8f4ff;color:#0b1c2d;padding:10px 16px;border-radius:99px;font-size:13px;box-shadow:0 8px 30px #0005;opacity:0;pointer-events:none;transition:.2s;z-index:5}.toast.show{opacity:1}@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding:18px 12px}.fields{grid-template-columns:1fr 1fr}}@media(max-width:410px){.fields{grid-template-columns:1fr}}
- .camera-modal{position:fixed;inset:0;background:#020812ee;z-index:20;display:grid;place-items:center;padding:16px}.camera-panel{width:min(680px,100%);background:#132238;border:1px solid #34506f;border-radius:18px;padding:16px}.camera-panel h2{margin:0 0 12px}.camera-panel video{width:100%;max-height:65vh;background:#000;border-radius:12px;object-fit:contain}@media print{body{background:#fff;color:#111}.wrap{max-width:none;padding:0}.top,.capturecard,.results-tools,.history-header .actions,.entrybuttons,.foot,.note{display:none!important}.card{background:white;color:#111;border:1px solid #ccc;box-shadow:none}.field input{background:#fff;color:#111;border-color:#ccc}.field label{color:#333}.history{margin-top:0}.entry{background:white;color:#111;border-color:#ccc}.entrymeta,.entrytop small{color:#444}.printtitle{display:block!important}}
-</style>
-</head><body><main class="wrap">
-<header class="top"><div class="logo">⌁</div><div><h1>Leitor de Etiquetas Telecom</h1><p>Captura • OCR • Copiar • Arquivar</p></div></header>
-<div class="layout">
-<section class="card capturecard"><h2>1. Capturar etiqueta</h2><div class="capture"><button class="btn primary" id="openCameraBtn" type="button">📷 Abrir câmera</button><label class="btn" for="upload">🖼️ Selecionar foto</label><input id="camera" type="file" accept="image/*" capture="environment" class="hidden"><input id="upload" type="file" accept="image/*" class="hidden"></div><p class="filehint">Fotografe a etiqueta com boa iluminação e mantenha os dados legíveis.</p><div class="preview" id="preview">A foto selecionada aparecerá aqui</div><div class="progress" id="progress"><div id="bar"></div></div><div class="status" id="status">Aguardando uma foto.</div><div class="capture" style="margin-top:10px"><button class="btn primary" id="scanBtn" disabled>✨ Extrair informações</button><button class="btn small" id="clearBtn">Limpar</button></div></section>
-<section class="card"><h2>2. Campos extraídos — toque para copiar</h2><div class="fields">
-<div class="field"><label>Usuário do IP 192.168.0.1</label><div class="fieldbox"><input id="routerUser" autocomplete="off" placeholder="CLARO_ ou NET_..."/><span class="copyhint">⧉</span></div></div>
-<div class="field"><label>Senha do IP 192.168.0.1</label><div class="fieldbox"><input id="routerPass" autocomplete="off" placeholder="12 dígitos"/><span class="copyhint">⧉</span></div></div>
-<div class="field"><label>Usuário da rede Wi-Fi</label><div class="fieldbox"><input id="wifiUser" autocomplete="off" placeholder="CLARO_ ou NET_..."/><span class="copyhint">⧉</span></div></div>
-<div class="field"><label>Senha da rede Wi-Fi</label><div class="fieldbox"><input id="wifiPass" autocomplete="off" placeholder="8 dígitos"/><span class="copyhint">⧉</span></div></div>
-</div><div class="results-tools"><button class="btn green" id="archiveBtn">📥 Arquivar registro</button><button class="btn small" id="csvBtn">CSV</button><button class="btn small" id="jsonBtn">JSON</button><button class="btn small" id="pdfBtn">PDF / Imprimir</button></div><div class="note">Os dados são salvos localmente neste navegador. Use exportação para backup ou transferência; arquivos exportados contêm credenciais de acesso.</div></section>
-</div>
-<section class="card history"><div class="history-header"><h2 style="margin:0">📚 Arquivo local</h2><div class="actions capture"><button class="btn small" id="importCsvBtn">Importar CSV</button><button class="btn small" id="importJsonBtn">Importar JSON</button><button class="btn small red" id="clearArchive">Apagar arquivo</button><input type="file" accept=".csv,text/csv" id="csvImport" class="hidden"><input type="file" accept=".json,application/json" id="jsonImport" class="hidden"></div></div><div class="history-list" id="historyList"><div class="empty">Nenhum registro arquivado.</div></div></section>
-<div class="foot"><b>Criado por: Fernando Sato - Versão 1.2 - 26/11/2026 22:18</b></div>
-</main><div id="cameraModal" class="camera-modal hidden"><div class="camera-panel"><h2>Capturar etiqueta</h2><video id="liveVideo" autoplay playsinline></video><div class="capture" style="margin-top:12px"><button class="btn primary" id="takePhotoBtn">📸 Capturar foto</button><button class="btn" id="closeCameraBtn">Fechar</button></div><p class="filehint">Se a câmera não iniciar, use Selecionar foto.</p></div></div><div class="toast" id="toast">Copiado!</div>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script>
-const $=id=>document.getElementById(id), fields=['routerUser','routerPass','wifiUser','wifiPass'];let imageFile=null,records=JSON.parse(localStorage.getItem('telecomLabelArchive')||'[]');
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)}
-// Context-aware extraction: do not auto-substitute B/8 or 6/8; retain uncertain OCR characters.
-const USER_RE=/\b(?:CLARO|NET)_[A-Z0-9_]{2,}\b/;
-function cleanOcrLine(s){return (s||'').replace(/[|]/g,'I').trim()}
-function findAfterLabel(lines,label,validator,lookAhead=1){for(let i=0;i<lines.length;i++){let line=lines[i];if(label.test(line)){let inline=line.replace(label,'').replace(/^[:\s]+/,'').trim();if(validator(inline))return inline;for(let k=1;k<=lookAhead&&i+k<lines.length;k++){let v=lines[i+k].replace(/^[:\s]+/,'').trim();if(validator(v))return v}}}return ''}
-function parseOcr(raw){let lines=raw.split(/\r?\n/).map(cleanOcrLine).filter(Boolean);let up=lines.map(x=>x.toUpperCase());
-// Usuário do IP: procura pelo endereço e rótulo Usuário na sequência da etiqueta.
-let routerUser='';let ipAt=up.findIndex(x=>/192\s*\.\s*168\s*\.\s*0\s*\.\s*1/.test(x));if(ipAt>=0){for(let i=ipAt;i<Math.min(lines.length,ipAt+5);i++){if(/USU.ARIO|USUARIO|USER/.test(up[i])){let m=(lines.slice(i,i+2).join(' ').toUpperCase().match(USER_RE));if(m){routerUser=m[0];break}}}}
-let usernames=lines.map(x=>x.toUpperCase().match(USER_RE)?.[0]).filter(Boolean);if(!routerUser)routerUser=usernames[0]||'';
-// Senha IP fica abaixo de Usuário, conforme a ordem textual da etiqueta; 12 caracteres alfanuméricos.
-let routerPass='';if(ipAt>=0){let userAt=up.findIndex((x,i)=>i>=ipAt&&i<ipAt+5&&/USU.ARIO|USUARIO|USER/.test(x));if(userAt>=0){for(let i=userAt+1;i<Math.min(lines.length,userAt+4);i++){let m=lines[i].toUpperCase().match(/\b[A-Z0-9]{12}\b/);if(m){routerPass=m[0];break}}}}
-if(!routerPass)routerPass=findAfterLabel(lines,/SENHA(?:(?:\s+DO\s+IP)|(?:\s+IP))?/i,v=>/^[A-Z0-9]{12}$/i.test(v),2);
-// Wi-Fi: SSID 2.4/5GHz e senha associada. Evita reutilizar senha de acesso ao IP.
-let wifiUser='';for(let i=0;i<lines.length;i++){if(/SSID|2\.4\s*GHZ|2\.4|5\s*GHZ|5G/i.test(lines[i])){let m=lines.slice(i,i+2).join(' ').toUpperCase().match(USER_RE);if(m){wifiUser=m[0];break}}}if(!wifiUser)wifiUser=usernames.find(x=>x!==routerUser)||'';
-let wifiPass='';for(let i=0;i<lines.length;i++){if(/SSID|2\.4\s*GHZ|2\.4|5\s*GHZ|5G/i.test(lines[i])){for(let j=i;j<Math.min(lines.length,i+4);j++){if(/SENHA|PASSWORD/i.test(lines[j])){let same=lines[j].toUpperCase().match(/\b[A-Z0-9]{8}\b/);if(same){wifiPass=same[0];break}let next=lines[j+1]?.toUpperCase().match(/\b[A-Z0-9]{8}\b/);if(next){wifiPass=next[0];break}}}if(wifiPass)break}}
-if(!wifiPass)wifiPass=findAfterLabel(lines,/SENHA(?:\s+WIFI)?/i,v=>/^[A-Z0-9]{8}$/i.test(v),1);
-return {routerUser,routerPass,wifiUser,wifiPass,raw};}
-function fill(obj){fields.forEach(id=>$(id).value=obj[id]||'')}
-let ocrWorker=null;async function getWorker(){if(ocrWorker)return ocrWorker;ocrWorker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){$('bar').style.width=Math.round(m.progress*100)+'%';$('status').textContent='OCR: '+Math.round(m.progress*100)+'%'}}});await ocrWorker.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_:.-',preserve_interword_spaces:'1'});return ocrWorker}
-async function scan(){if(!imageFile)return;$('scanBtn').disabled=true;$('progress').style.display='block';$('bar').style.width='5%';$('status').textContent='Preparando leitura...';try{let worker=await getWorker();let result=await worker.recognize(imageFile);let parsed=parseOcr(result.data.text);fill(parsed);$('status').textContent='Concluído. Confira especialmente caracteres B/8 e 6/8; não são corrigidos automaticamente.';toast('Extração finalizada')}catch(e){$('status').textContent='Erro de OCR. Tente foto mais nítida ou selecione pela galeria.';console.error(e)}finally{$('scanBtn').disabled=false}}
-function chooseFile(file){if(!file)return;imageFile=file;$('scanBtn').disabled=false;let url=URL.createObjectURL(file);$('preview').innerHTML='';let img=document.createElement('img');img.src=url;$('preview').appendChild(img);$('status').textContent='Imagem carregada. Toque em Extrair informações.'}
-let liveStream=null;async function openCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw Error('API de câmera indisponível');liveStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('liveVideo').srcObject=liveStream;$('cameraModal').classList.remove('hidden')}catch(err){toast('Câmera não abriu. Abrindo seletor de câmera/foto.');$('camera').click()}}function closeCamera(){if(liveStream){liveStream.getTracks().forEach(t=>t.stop());liveStream=null}$('liveVideo').srcObject=null;$('cameraModal').classList.add('hidden')}$('openCameraBtn').onclick=openCamera;$('closeCameraBtn').onclick=closeCamera;$('takePhotoBtn').onclick=()=>{let video=$('liveVideo');if(!video.videoWidth){toast('A câmera ainda está iniciando');return}let canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext('2d').drawImage(video,0,0);canvas.toBlob(blob=>{if(blob){imageFile=new File([blob],'captura-etiqueta.jpg',{type:'image/jpeg'});chooseFile(imageFile);closeCamera()}},'image/jpeg',.88)};$('camera').addEventListener('change',e=>chooseFile(e.target.files[0]));$('upload').addEventListener('change',e=>chooseFile(e.target.files[0]));$('scanBtn').onclick=scan;
-$('clearBtn').onclick=()=>{imageFile=null;fill({});$('camera').value='';$('upload').value='';$('preview').textContent='A foto selecionada aparecerá aqui';$('status').textContent='Aguardando uma foto.';$('scanBtn').disabled=true;$('progress').style.display='none';$('bar').style.width='0'};
-fields.forEach(id=>{$(id).addEventListener('click',async()=>{if(!$(id).value)return toast('Campo vazio');try{await navigator.clipboard.writeText($(id).value);toast('Copiado para a área de transferência')}catch{ $(id).select();document.execCommand('copy');toast('Copiado')}})});
-function currentRecord(){return {id:Date.now(),created:new Date().toISOString(),routerUser:$('routerUser').value.trim(),routerPass:$('routerPass').value.trim(),wifiUser:$('wifiUser').value.trim(),wifiPass:$('wifiPass').value.trim()}}
-$('archiveBtn').onclick=()=>{let r=currentRecord();if(!fields.some(id=>$(id).value.trim()))return toast('Preencha ou extraia os campos antes de arquivar');records.unshift(r);save();render();toast('Registro arquivado')};function save(){localStorage.setItem('telecomLabelArchive',JSON.stringify(records))}
-function render(){let list=$('historyList');list.innerHTML='';if(!records.length){list.innerHTML='<div class="empty">Nenhum registro arquivado.</div>';return}records.forEach((r,idx)=>{let el=document.createElement('div');el.className='entry';let dt=new Date(r.created||r.id||Date.now()).toLocaleString('pt-BR');el.innerHTML=`<div class="entrytop"><strong>Registro #${records.length-idx}</strong><small>${dt}</small></div><div class="entrymeta"><span>Login IP: ${esc(r.routerUser)}</span><span>Senha IP: ${esc(r.routerPass)}</span><span>Wi-Fi: ${esc(r.wifiUser)}</span><span>Senha Wi-Fi: ${esc(r.wifiPass)}</span></div><div class="entrybuttons"><button class="btn small" data-load="${idx}">Carregar</button><button class="btn small" data-copy="${idx}">Copiar campos</button><button class="btn small red" data-delete="${idx}">Excluir</button></div>`;list.appendChild(el)});list.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{fill(records[+b.dataset.load]);toast('Registro carregado nos campos')});list.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{let r=records[+b.dataset.copy];navigator.clipboard.writeText([r.routerUser,r.routerPass,r.wifiUser,r.wifiPass].join('\n')).then(()=>toast('4 campos copiados'))});list.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{records.splice(+b.dataset.delete,1);save();render()})}
-function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function download(name,content,type){let blob=new Blob([content],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function csvEscape(x){return '"'+String(x??'').replace(/"/g,'""')+'"'}function recordsCsv(arr){let header=['Data','Usuario IP','Senha IP','Usuario Wi-Fi','Senha Wi-Fi'];return [header,...arr.map(r=>[r.created,r.routerUser,r.routerPass,r.wifiUser,r.wifiPass])].map(row=>row.map(csvEscape).join(';')).join('\r\n')}
-$('csvBtn').onclick=()=>download('etiquetas-telecom.csv',recordsCsv([currentRecord()]),'text/csv;charset=utf-8');$('jsonBtn').onclick=()=>download('etiquetas-telecom.json',JSON.stringify([currentRecord()],null,2),'application/json');$('pdfBtn').onclick=()=>{let saved=records;let active=currentRecord();let printRecords=[active,...saved];$('historyList').innerHTML='';records=printRecords;render();window.print();records=saved;render()};
-$('importCsvBtn').onclick=()=> $('csvImport').click();$('importJsonBtn').onclick=()=> $('jsonImport').click();$('csvImport').onchange=async e=>{let file=e.target.files[0];if(!file)return;let txt=await file.text(),rows=txt.split(/\r?\n/).filter(Boolean).map(line=>{let out=[],cur='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(c===';'&&!q){out.push(cur);cur=''}else cur+=c}out.push(cur);return out});let data=rows.slice(1).map(row=>({created:row[0]||new Date().toISOString(),routerUser:row[1]||'',routerPass:row[2]||'',wifiUser:row[3]||'',wifiPass:row[4]||'',id:Date.now()+Math.random()}));records=[...data,...records];save();render();toast(data.length+' registros importados');e.target.value=''};
-$('jsonImport').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let arr=JSON.parse(await f.text());if(!Array.isArray(arr))arr=[arr];let clean=arr.map(r=>({created:r.created||new Date().toISOString(),routerUser:r.routerUser||'',routerPass:r.routerPass||'',wifiUser:r.wifiUser||'',wifiPass:r.wifiPass||'',id:r.id||Date.now()+Math.random()}));records=[...clean,...records];save();render();toast(clean.length+' registros importados')}catch{toast('JSON inválido ou formato não reconhecido')}e.target.value=''};
-$('clearArchive').onclick=()=>{if(confirm('Apagar todos os registros arquivados deste navegador?')){records=[];save();render();toast('Arquivo apagado')}};render();
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConectTV — Acessórios & Equipamentos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              500: '#e11d48',
+              600: '#be123c',
+              700: '#9f1239'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-rose-600/20">
+          C
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg leading-tight tracking-tight">Conect<span class="text-rose-500">TV</span></h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Cabos, Fontes & Controles</p>
+        </div>
+      </div>
+
+      <!-- Busca -->
+      <div class="order-3 md:order-2 w-full md:w-80 relative">
+        <input id="searchInput" type="text" placeholder="Buscar produto..."
+          class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+
+      <!-- Ações -->
+      <div class="order-2 md:order-3 flex items-center gap-2">
+        <button id="themeToggle" title="Alternar Tema"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button onclick="openAdminModal()"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 transition">
+          <span>⚙️</span>
+          <span>Admin</span>
+        </button>
+
+        <button onclick="toggleCart(true)"
+          class="relative px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20 flex items-center gap-2 transition">
+          <span>🛒</span>
+          <span class="hidden sm:inline">Carrinho</span>
+          <span id="cartBadge" class="bg-white text-rose-600 text-[11px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- Filtros -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+      <p id="productCount" class="text-xs text-slate-500 dark:text-slate-400"></p>
+    </div>
+
+    <!-- Grid de Produtos -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 px-4 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Criado por: Fernando Sato - Versão 1.1 - 28/11/2026 20:45</span>
+      <div class="flex items-center gap-4">
+        <button onclick="openAdminModal()" class="hover:text-rose-500 underline">Gerenciar Catálogo (Admin)</button>
+        <button onclick="resetDemoStore()" class="hover:text-rose-500 underline">Restaurar Padrão</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETALHES DO PRODUTO -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl relative">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 text-slate-400 hover:text-rose-500 text-lg font-bold">✕</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- DRAWER CARRINHO -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-base flex items-center gap-2">🛒 Seu Carrinho</h2>
+        <button onclick="toggleCart(false)" class="text-slate-400 hover:text-rose-500 text-lg font-bold">✕</button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Opção de Entrega</label>
+          <select id="shippingSelect" onchange="renderCart()"
+            class="w-full text-xs rounded-xl p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="0">Retirada no Local — Grátis (R$ 0,00)</option>
+            <option value="12">Entrega Motoboy Local — R$ 12,00</option>
+            <option value="22">Correios / Transportadora — R$ 22,00</option>
+          </select>
+        </div>
+
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-slate-500 dark:text-slate-400">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-slate-500 dark:text-slate-400">
+            <span>Frete</span>
+            <span id="cartShipping">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between font-extrabold text-base pt-1 border-t border-slate-200 dark:border-slate-800">
+            <span>Total</span>
+            <span id="cartTotal" class="text-rose-500">R$ 0,00</span>
+          </div>
+        </div>
+
+        <button id="checkoutBtn" onclick="openCheckoutModal()"
+          class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-rose-600/20 transition">
+          Finalizar Pedido
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL CHECKOUT / PIX / WHATSAPP -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-5 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h2 class="font-bold text-base">Finalizar Compra</h2>
+        <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-rose-500 font-bold">✕</button>
+      </div>
+
+      <form id="checkoutForm" onsubmit="completeOrder(event)" class="space-y-3 mt-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Nome Completo *</label>
+            <input id="custName" required type="text" placeholder="Ex: João Silva"
+              class="w-full text-sm rounded-xl p-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">WhatsApp / Telefone *</label>
+            <input id="custPhone" required type="tel" placeholder="(11) 99999-9999"
+              class="w-full text-sm rounded-xl p-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Endereço de Entrega (se aplicável)</label>
+          <input id="custAddress" type="text" placeholder="Rua, número, bairro, cidade"
+            class="w-full text-sm rounded-xl p-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Forma de Pagamento</label>
+          <select id="paymentMethod" onchange="togglePixBox()"
+            class="w-full text-sm rounded-xl p-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="PIX">PIX (Aprovação Imediata)</option>
+            <option value="Dinheiro na Entrega">Dinheiro na Entrega / Retirada</option>
+            <option value="Cartão na Entrega">Cartão Débito/Crédito na Entrega</option>
+          </select>
+        </div>
+
+        <div id="pixBox" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-emerald-500">Chave PIX Copia e Cola:</span>
+            <button type="button" onclick="copyPixKey()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
+              Copiar Chave
+            </button>
+          </div>
+          <code id="pixKeyText" class="block p-2 rounded bg-white dark:bg-slate-950 text-[11px] break-all select-all border border-slate-200 dark:border-slate-800">00020126360014BR.GOV.BCB.PIX0114+55119999999995204000053039865802BR5913CONECTTV STORE6009SAO PAULO62070503***6304E2A1</code>
+        </div>
+
+        <div id="orderSuccessBox" class="hidden p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs space-y-2">
+          <p class="font-bold text-emerald-500 text-sm">✅ Pedido confirmado e estoque atualizado!</p>
+          <pre id="orderSummaryText" class="whitespace-pre-wrap bg-white dark:bg-slate-950 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 text-[11px]"></pre>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="copyOrderSummary()" class="flex-1 py-2 px-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold">
+              📋 Copiar Pedido
+            </button>
+            <a id="whatsappOrderLink" target="_blank" rel="noopener"
+              class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-center">
+              📲 Enviar no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeCheckoutModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">
+            Fechar
+          </button>
+          <button id="confirmOrderBtn" type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white">
+            Confirmar Pedido
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PAINEL ADMIN -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full p-5 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h2 class="font-bold text-base">⚙️ Painel Administrativo — Gerenciar Produtos</h2>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-rose-500 font-bold">✕</button>
+      </div>
+
+      <!-- Login Admin -->
+      <div id="adminLoginView" class="py-6 max-w-xs mx-auto space-y-3 text-center">
+        <p class="text-xs text-slate-500 dark:text-slate-400">Digite a senha administrativa para cadastrar, editar ou remover produtos (senha padrão: <strong>1234</strong>).</p>
+        <input id="adminPasswordInput" type="password" placeholder="Senha (1234)"
+          class="w-full text-center text-sm rounded-xl p-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        <div class="flex gap-2">
+          <button onclick="loginAdmin()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Entrar</button>
+          <button onclick="quickAdminLogin()" class="flex-1 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Acesso Rápido</button>
+        </div>
+      </div>
+
+      <!-- Conteúdo Admin -->
+      <div id="adminPanelView" class="hidden space-y-5 mt-4">
+        <!-- Formulário Adicionar / Editar -->
+        <form id="productForm" onsubmit="saveProduct(event)" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="formTitle" class="text-xs font-bold uppercase tracking-wider text-rose-500">Adicionar Novo Produto</h3>
+            <button type="button" onclick="resetProductForm()" class="text-[11px] text-slate-400 hover:text-rose-500 underline">Limpar campos</button>
+          </div>
+          <input type="hidden" id="editProductId" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold mb-1">Nome do Produto *</label>
+              <input id="prodName" required type="text" placeholder="Ex: Divisor Splitter 2 Vias"
+                class="w-full text-xs rounded-lg p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Categoria *</label>
+              <input id="prodCategory" required type="text" placeholder="Ex: Cabos, Fontes, Controles"
+                class="w-full text-xs rounded-lg p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Preço (R$) *</label>
+              <input id="prodPrice" required type="number" step="0.01" min="0" placeholder="29.90"
+                class="w-full text-xs rounded-lg p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Estoque *</label>
+              <input id="prodStock" required type="number" min="0" placeholder="10"
+                class="w-full text-xs rounded-lg p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Ícone / Emoji</label>
+              <input id="prodIcon" type="text" placeholder="🔌"
+                class="w-full text-xs rounded-lg p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">URL Imagem (opcional)</label>
+              <input id="prodImage" type="url" placeholder="https://..."
+                class="w-full text-xs rounded-lg p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Descrição / Especificações *</label>
+            <textarea id="prodDesc" required rows="2" placeholder="Detalhes técnicos, compatibilidade, comprimento..."
+              class="w-full text-xs rounded-lg p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+              💾 Salvar Produto
+            </button>
+          </div>
+        </form>
+
+        <!-- Backup JSON -->
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-xs">
+          <span class="font-semibold">Backup do Catálogo (JSON):</span>
+          <div class="flex gap-2">
+            <button onclick="exportCatalogJSON()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold">
+              ⬇️ Exportar JSON
+            </button>
+            <label class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold cursor-pointer">
+              ⬆️ Importar JSON
+              <input type="file" accept=".json" onchange="importCatalogJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Lista de Produtos Cadastrados -->
+        <div class="max-h-60 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 sticky top-0">
+              <tr>
+                <th class="p-2.5">Produto</th>
+                <th class="p-2.5">Categoria</th>
+                <th class="p-2.5">Preço</th>
+                <th class="p-2.5">Estoque</th>
+                <th class="p-2.5 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTable" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl"></div>
+
+  <script>
+    const STORAGE_KEY = 'conecttv_products_v1';
+    const CART_KEY = 'conecttv_cart_v1';
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-hdmi-15',
+        name: 'Cabo HDMI 1.5 Metro',
+        category: 'Cabos',
+        price: 24.90,
+        stock: 25,
+        icon: '🔌',
+        image: '',
+        description: 'Cabo HDMI 2.0 de alta velocidade com 1,5 metro, conectores banhados a ouro, suporte a Full HD 1080p e 4K Ultra HD. Ideal para decoders, TVs, videogames e notebooks.'
+      },
+      {
+        id: 'prod-fonte-15',
+        name: 'Fonte 1.5A Bivolt (12V)',
+        category: 'Fontes',
+        price: 34.90,
+        stock: 18,
+        icon: '⚡',
+        image: '',
+        description: 'Fonte de alimentação chaveada 12V 1.5A bivolt automático (100-240V), plug P4 padrão, proteção contra curto-circuito e sobrecarga. Compatível com receptores, modems e roteadores.'
+      },
+      {
+        id: 'prod-controle-claro',
+        name: 'Controle Remoto Claro',
+        category: 'Controles',
+        price: 39.90,
+        stock: 20,
+        icon: '📺',
+        image: '',
+        description: 'Controle remoto compatível com decoders Claro TV / NET HD e 4K. Teclas macias de resposta rápida, atalhos dedicados e baixo consumo de pilhas AAA.'
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...DEFAULT_PRODUCTS];
+    let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    let selectedCategory = 'Todos';
+    let searchQuery = '';
+    let isAdminAuthenticated = false;
+
+    function formatBRL(val) {
+      return Number(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    // Tema
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      themeIcon.textContent = html.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // Busca
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderStore();
+    });
+
+    function renderCategories() {
+      const categories = ['Todos', ...new Set(products.map(p => p.category))];
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = categories.map(cat => {
+        const active = selectedCategory === cat;
+        return `<button onclick="setCategory('${cat.replace(/'/g, "\'")}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+            active
+              ? 'bg-rose-600 text-white shadow-sm'
+              : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500'
+          }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      renderStore();
+    }
+
+    function renderStore() {
+      renderCategories();
+      const filtered = products.filter(p => {
+        const matchCat = selectedCategory === 'Todos' || p.category === selectedCategory;
+        const matchText = p.name.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery);
+        return matchCat && matchText;
+      });
+
+      document.getElementById('productCount').textContent = `${filtered.length} produto(s) encontrado(s)`;
+      const grid = document.getElementById('productsGrid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Nenhum produto encontrado.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const outOfStock = p.stock <= 0;
+        const visual = p.image
+          ? `<img src="${p.image}" alt="${p.name}" class="w-full h-40 object-cover rounded-xl mb-3" />`
+          : `<div class="w-full h-36 rounded-xl mb-3 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-850 flex items-center justify-center text-5xl select-none">${p.icon || '📦'}</div>`;
+
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-rose-500/40 transition">
+            <div>
+              <div class="relative">
+                ${visual}
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-900/80 text-white">${p.category}</span>
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg text-[10px] font-semibold ${outOfStock ? 'bg-red-600 text-white' : 'bg-emerald-600/90 text-white'}">
+                  ${outOfStock ? 'Esgotado' : `Estoque: ${p.stock}`}
+                </span>
+              </div>
+              <h3 class="font-bold text-base mb-1">${p.name}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-3">${p.description}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] text-slate-400 block">À vista</span>
+                <span class="text-lg font-extrabold text-rose-500">${formatBRL(p.price)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openProductModal('${p.id}')" title="Detalhes"
+                  class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+                  Detalhes
+                </button>
+                <button onclick="addToCart('${p.id}')" ${outOfStock ? 'disabled' : ''}
+                  class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition">
+                  + Comprar
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const modal = document.getElementById('productModal');
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="text-center mb-4">
+          ${p.image
+            ? `<img src="${p.image}" class="w-full h-48 object-cover rounded-xl mb-3" />`
+            : `<div class="w-full h-36 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-6xl mb-3">${p.icon || '📦'}</div>`
+          }
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/10 text-rose-500">${p.category}</span>
+          <h3 class="text-xl font-extrabold mt-2">${p.name}</h3>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${p.description}</p>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4 text-xs">
+          <span>Disponibilidade: <strong>${p.stock > 0 ? p.stock + ' unidades' : 'Indisponível'}</strong></span>
+          <span class="text-lg font-extrabold text-rose-500">${formatBRL(p.price)}</span>
+        </div>
+        <button onclick="addToCart('${p.id}'); closeProductModal();" ${p.stock <= 0 ? 'disabled' : ''}
+          class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white font-bold text-sm">
+          Adicionar ao Carrinho
+        </button>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    // Carrinho
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || prod.stock <= 0) return;
+
+      const existing = cart.find(c => c.id === productId);
+      if (existing) {
+        if (existing.qty >= prod.stock) {
+          showToast('Limite de estoque atingido para este item.');
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      saveState();
+      renderCart();
+      showToast(`"${prod.name}" adicionado ao carrinho!`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = cart.findIndex(c => c.id === productId);
+      if (idx === -1) return;
+      const prod = products.find(p => p.id === productId);
+      const nextQty = cart[idx].qty + delta;
+
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (prod && nextQty <= prod.stock) {
+        cart[idx].qty = nextQty;
+      } else {
+        showToast('Quantidade máxima em estoque atingida.');
+      }
+      saveState();
+      renderCart();
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        renderCart();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function renderCart() {
+      const badge = document.getElementById('cartBadge');
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalQty;
+
+      const container = document.getElementById('cartItems');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs">Seu carrinho está vazio.</div>`;
+        document.getElementById('cartSubtotal').textContent = formatBRL(0);
+        document.getElementById('cartShipping').textContent = formatBRL(0);
+        document.getElementById('cartTotal').textContent = formatBRL(0);
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      let subtotal = 0;
+
+      container.innerHTML = cart.map(item => {
+        const p = products.find(prod => prod.id === item.id);
+        if (!p) return '';
+        const itemTotal = p.price * item.qty;
+        subtotal += itemTotal;
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-xs truncate">${p.icon || '📦'} ${p.name}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">${formatBRL(p.price)} cada</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="updateCartQty('${p.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-xs">-</button>
+              <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+              <button onclick="updateCartQty('${p.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-xs">+</button>
+            </div>
+            <span class="text-xs font-extrabold text-rose-500 w-16 text-right">${formatBRL(itemTotal)}</span>
+          </div>
+        `;
+      }).join('');
+
+      const shipping = Number(document.getElementById('shippingSelect').value || 0);
+      document.getElementById('cartSubtotal').textContent = formatBRL(subtotal);
+      document.getElementById('cartShipping').textContent = formatBRL(shipping);
+      document.getElementById('cartTotal').textContent = formatBRL(subtotal + shipping);
+    }
+
+    // Checkout
+    function openCheckoutModal() {
+      toggleCart(false);
+      document.getElementById('orderSuccessBox').classList.add('hidden');
+      document.getElementById('confirmOrderBtn').classList.remove('hidden');
+      togglePixBox();
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function togglePixBox() {
+      const method = document.getElementById('paymentMethod').value;
+      document.getElementById('pixBox').classList.toggle('hidden', method !== 'PIX');
+    }
+
+    function copyPixKey() {
+      const key = document.getElementById('pixKeyText').textContent;
+      navigator.clipboard.writeText(key);
+      showToast('Chave PIX copiada!');
+    }
+
+    function completeOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim() || 'Retirada no local';
+      const payment = document.getElementById('paymentMethod').value;
+      const shippingSelect = document.getElementById('shippingSelect');
+      const shippingCost = Number(shippingSelect.value || 0);
+      const shippingLabel = shippingSelect.options[shippingSelect.selectedIndex].text;
+
+      let subtotal = 0;
+      const lines = [];
+
+      cart.forEach(item => {
+        const p = products.find(prod => prod.id === item.id);
+        if (p) {
+          const lineTotal = p.price * item.qty;
+          subtotal += lineTotal;
+          lines.push(`• ${item.qty}x ${p.name} — ${formatBRL(lineTotal)}`);
+          p.stock = Math.max(0, p.stock - item.qty);
+        }
+      });
+
+      const total = subtotal + shippingCost;
+      const orderId = 'PED-' + Math.floor(100000 + Math.random() * 900000);
+
+      const summary = [
+        `*NOVO PEDIDO — CONECTTV (${orderId})*`,
+        `Cliente: ${name}`,
+        `Telefone: ${phone}`,
+        `Entrega: ${shippingLabel}`,
+        `Endereço: ${address}`,
+        `Pagamento: ${payment}`,
+        ``,
+        `*Itens:*`,
+        ...lines,
+        ``,
+        `Subtotal: ${formatBRL(subtotal)}`,
+        `Frete: ${formatBRL(shippingCost)}`,
+        `*TOTAL: ${formatBRL(total)}*`
+      ].join('
+');
+
+      document.getElementById('orderSummaryText').textContent = summary;
+      document.getElementById('whatsappOrderLink').href = `https://wa.me/?text=${encodeURIComponent(summary)}`;
+      document.getElementById('orderSuccessBox').classList.remove('hidden');
+      document.getElementById('confirmOrderBtn').classList.add('hidden');
+
+      cart = [];
+      saveState();
+      renderStore();
+      renderCart();
+      showToast('Pedido finalizado com sucesso!');
+    }
+
+    function copyOrderSummary() {
+      const text = document.getElementById('orderSummaryText').textContent;
+      navigator.clipboard.writeText(text);
+      showToast('Resumo do pedido copiado!');
+    }
+
+    // Painel Admin
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      if (isAdminAuthenticated) {
+        showAdminPanel();
+      } else {
+        document.getElementById('adminLoginView').classList.remove('hidden');
+        document.getElementById('adminPanelView').classList.add('hidden');
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function loginAdmin() {
+      const pwd = document.getElementById('adminPasswordInput').value;
+      if (pwd === '1234') {
+        isAdminAuthenticated = true;
+        showAdminPanel();
+      } else {
+        showToast('Senha incorreta! Use 1234.');
+      }
+    }
+
+    function quickAdminLogin() {
+      isAdminAuthenticated = true;
+      showAdminPanel();
+    }
+
+    function showAdminPanel() {
+      document.getElementById('adminLoginView').classList.add('hidden');
+      document.getElementById('adminPanelView').classList.remove('hidden');
+      renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminProductsTable');
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td class="p-2.5 font-semibold">${p.icon || '📦'} ${p.name}</td>
+          <td class="p-2.5">${p.category}</td>
+          <td class="p-2.5 font-bold text-rose-500">${formatBRL(p.price)}</td>
+          <td class="p-2.5">${p.stock} un.</td>
+          <td class="p-2.5 text-right space-x-1">
+            <button onclick="editProduct('${p.id}')" class="px-2 py-1 rounded bg-amber-500/20 text-amber-500 font-semibold">Editar</button>
+            <button onclick="deleteProduct('${p.id}')" class="px-2 py-1 rounded bg-red-500/20 text-red-500 font-semibold">Excluir</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('editProductId').value;
+      const productData = {
+        id: id || 'prod-' + Date.now(),
+        name: document.getElementById('prodName').value.trim(),
+        category: document.getElementById('prodCategory').value.trim(),
+        price: parseFloat(document.getElementById('prodPrice').value),
+        stock: parseInt(document.getElementById('prodStock').value, 10),
+        icon: document.getElementById('prodIcon').value.trim() || '📦',
+        image: document.getElementById('prodImage').value.trim(),
+        description: document.getElementById('prodDesc').value.trim()
+      };
+
+      if (id) {
+        const idx = products.findIndex(p => p.id === id);
+        if (idx !== -1) products[idx] = productData;
+        showToast('Produto atualizado!');
+      } else {
+        products.push(productData);
+        showToast('Novo produto cadastrado!');
+      }
+
+      saveState();
+      resetProductForm();
+      renderStore();
+      renderAdminTable();
+    }
+
+    function editProduct(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('formTitle').textContent = 'Editar Produto';
+      document.getElementById('editProductId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodStock').value = p.stock;
+      document.getElementById('prodIcon').value = p.icon || '';
+      document.getElementById('prodImage').value = p.image || '';
+      document.getElementById('prodDesc').value = p.description;
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('Deseja realmente excluir este produto?')) return;
+      products = products.filter(p => p.id !== id);
+      cart = cart.filter(c => c.id !== id);
+      saveState();
+      renderStore();
+      renderCart();
+      renderAdminTable();
+      showToast('Produto excluído.');
+    }
+
+    function resetProductForm() {
+      document.getElementById('formTitle').textContent = 'Adicionar Novo Produto';
+      document.getElementById('editProductId').value = '';
+      document.getElementById('productForm').reset();
+    }
+
+    function exportCatalogJSON() {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'catalogo-conecttv.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importCatalogJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (Array.isArray(imported)) {
+            products = imported;
+            saveState();
+            renderStore();
+            renderAdminTable();
+            showToast('Catálogo importado com sucesso!');
+          }
+        } catch {
+          showToast('Arquivo JSON inválido.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoStore() {
+      if (!confirm('Restaurar os 3 produtos originais da loja?')) return;
+      products = [...DEFAULT_PRODUCTS];
+      cart = [];
+      saveState();
+      renderStore();
+      renderCart();
+      if (isAdminAuthenticated) renderAdminTable();
+      showToast('Loja restaurada para o padrão inicial.');
+    }
+
+    // Inicialização
+    renderStore();
+    renderCart();
+  </script>
+</body>
+</html>

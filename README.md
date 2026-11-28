@@ -1,38 +1,26 @@
-# Leitor de Etiquetas Telecom — v1.2
+# ConectTV Store — Loja Virtual de Acessórios & Equipamentos
 
-HTML local para capturar uma etiqueta de modem, extrair texto com OCR e preencher quatro campos:
+Loja virtual responsiva desenvolvida em arquivo único (`index.html`), focada na venda rápida de acessórios de TV, internet e eletrônicos, com painel administrativo integrado para cadastro e gerenciamento de novos itens.
 
-1. Usuário do IP `192.168.0.1`
-2. Senha do IP `192.168.0.1`
-3. Usuário da rede Wi-Fi
-4. Senha da rede Wi-Fi
+## 📦 Produtos Pré-Cadastrados
+1. **Cabo HDMI 1.5 Metro** — Alta velocidade, suporte Full HD / 4K.
+2. **Fonte 1.5A Bivolt (12V)** — Plug P4 para receptores, modems e roteadores.
+3. **Controle Remoto Claro** — Compatível com decoders Claro TV / NET.
 
-## Melhorias na v1.2
-- O login do modem é buscado pelo contexto do endereço `192.168.0.1` e pelo rótulo `Usuário`.
-- A senha do modem é buscada após o rótulo `Senha`, priorizando o valor alfanumérico de 12 caracteres.
-- Usuário Wi-Fi identificado pelo contexto de `SSID`, `2.4 GHz` ou `5 GHz`, priorizando `CLARO_` e `NET_`.
-- Senha Wi-Fi é procurada junto ao contexto Wi-Fi e rótulo `Senha`, com 8 caracteres.
-- Não aplica substituições automáticas entre `B` e `8` ou entre `6` e `8`, para evitar alterar credenciais reais.
-- Botão **Abrir câmera** solicita acesso à câmera diretamente no navegador e apresenta uma tela de captura; se não funcionar, abre o seletor de fotos como alternativa.
-- OCR usa um worker reutilizável, evitando reinicializar o motor a cada leitura.
+## ✨ Funcionalidades
+- **Vitrine Interativa:** Busca em tempo real, filtro dinâmico por categorias e modal de especificações técnicas.
+- **Carrinho de Compras:** Controle de quantidade validado pelo estoque disponível e cálculo automático de frete (Retirada Grátis, Motoboy ou Correios).
+- **Checkout com PIX & WhatsApp:** Geração de chave *PIX Copia e Cola*, resumo formatado do pedido com baixa automática de estoque e envio direto para o WhatsApp.
+- **Painel Administrativo (`Admin`):**
+  - Senha padrão: `1234` (ou botão *Acesso Rápido*).
+  - Adição, edição e exclusão de novos produtos (nome, categoria, preço, estoque, ícone/emoji, URL de imagem e descrição).
+  - Persistência automática no navegador (`localStorage`).
+  - Backup completo via **Exportar / Importar JSON**.
+- **Tema Escuro / Claro:** Alternância instantânea no cabeçalho.
 
-## Como usar
-1. Extraia o ZIP e abra `index.html` no Chrome ou navegador compatível.
-2. Toque em **Abrir câmera** e permita o acesso; ou use **Selecionar foto**.
-3. Capture/carregue a etiqueta e toque em **Extrair informações**.
-4. Confira os quatro campos. OCR pode confundir caracteres, principalmente em fotos desfocadas.
-5. Toque em cada campo para copiar o conteúdo.
-6. Use **Arquivar registro**, exportação CSV/JSON ou PDF/Imprimir. Os botões de importação aceitam CSV e JSON.
+## 🚀 Como Usar
+1. Extraia o arquivo `.zip`.
+2. Abra o arquivo `index.html` diretamente em qualquer navegador (PC ou celular) ou hospede gratuitamente no **GitHub Pages**.
 
-## Privacidade
-- O arquivo de registros é salvo no `localStorage` do navegador/aparelho, não em servidor.
-- Arquivos CSV/JSON e PDF podem conter credenciais: mantenha-os protegidos.
-- O leitor não testa as credenciais no equipamento.
-
-## Limitações
-- OCR depende da biblioteca Tesseract.js carregada por CDN, portanto é necessária conexão à internet para carregar o mecanismo.
-- O acesso à câmera depende de permissões do navegador e, em alguns ambientes, de contexto seguro (HTTPS ou localhost). Se o botão não conseguir abrir, use **Selecionar foto**.
-- OCR não pode garantir distinção perfeita de caracteres visualmente semelhantes. Não substitui a conferência manual.
-
-## Versão e revisão
-Rodapé fixo desta revisão: **Criado por: Fernando Sato - Versão 1.2 - 26/11/2026 22:18**. A data/hora é um carimbo estático da revisão e só muda quando o arquivo é atualizado para uma nova versão; não muda ao visualizar/abrir a página.
+---
+Criado por: Fernando Sato - Versão 1.1 - 28/11/2026 20:45
