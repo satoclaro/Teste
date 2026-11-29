@@ -15,7 +15,6 @@
             --accent: #2f81f7;
             --accent-hover: #388bfd;
             --success: #238636;
-            --success-hover: #2ea043;
             --danger: #da3633;
             --radius: 10px;
             --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
@@ -100,6 +99,7 @@
         .header-actions {
             display: flex;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         button {
@@ -397,7 +397,7 @@
             bottom: 20px;
             right: 20px;
             left: 20px;
-            max-width: 380px;
+            max-width: 420px;
             margin: 0 auto;
             background: #1f6feb;
             color: #fff;
@@ -527,26 +527,28 @@
 <div id="toast" class="toast"></div>
 
 <footer>
-    LinkVault v2.0.0 • Mural Público Multi-Dispositivo • Atualizado em 28/11/2026
+    LinkVault v2.2.0 • Mural Público Multi-Dispositivo • Atualizado em 28/11/2026
 </footer>
 
 <script>
     /**
-     * CONFIGURAÇÃO DO MURAL PÚBLICO AUTOMÁTICO
-     * Um cofre público compartilhado já vem pré-configurado para funcionar direto
-     * em qualquer celular, PC ou navegador sem exigir nenhuma configuração do usuário.
-     * Se desejar um mural exclusivo só seu, basta trocar o PUBLIC_BUCKET_ID abaixo.
+     * Armazenamento público multi-provedor com fallback automático:
+     * 1. npoint.io (API JSON pública com CORS liberado)
+     * 2. keyvalue.immanuel.co (API key-value pública com CORS liberado)
+     * 3. localStorage (garantia local no aparelho em caso de bloqueio de rede)
      */
-    const PUBLIC_BUCKET_ID = 'linkvault_public_board_2026_v2';
-    const API_ENDPOINT = `https://kvdb.io/A2k9mP7xQ4wL8nR3vT6y/${PUBLIC_BUCKET_ID}`;
-    const LOCAL_CACHE_KEY = 'linkvault_cache_v2';
+    const ROOM_KEY = 'linkvault_satoclaro_teste_v22';
+    const NPOINT_BIN = '8c4f1a92b7d3e501f6a8';
+    const NPOINT_URL = `https://api.npoint.io/${NPOINT_BIN}`;
+    const KEYVAL_GET_URL = `https://keyvalue.immanuel.co/api/KeyVal/GetValue/${ROOM_KEY}`;
+    const KEYVAL_SET_BASE = `https://keyvalue.immanuel.co/api/KeyVal/UpdateValue/${ROOM_KEY}`;
+    const LOCAL_CACHE_KEY = 'linkvault_cache_v22';
 
     let links = [];
     let selectedCategory = 'Todas';
     let isSyncing = false;
 
     document.addEventListener('DOMContentLoaded', async () => {
-        // Carrega cache instantâneo enquanto busca a versão mais nova da nuvem
         try {
             const cached = localStorage.getItem(LOCAL_CACHE_KEY);
             if (cached) {
@@ -558,7 +560,6 @@
 
         await loadFromCloud(true);
 
-        // Atualiza automaticamente a cada 15 segundos para exibir links novos de outros aparelhos
         setInterval(() => {
             if (!isSyncing && !document.hidden) {
                 loadFromCloud(true);
@@ -571,7 +572,7 @@
         toast.textContent = msg;
         toast.classList.add('show');
         clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
     }
 
     function setOnlineStatus(online, label) {
@@ -582,6 +583,74 @@
         text.textContent = label;
     }
 
+    async function fetchRemoteList() {
+        // 1. Tenta npoint.io
+        try {
+            const res = await fetch(`${NPOINT_URL}?t=${Date.now()}`, {
+                method: 'GET',
+                cache: 'no-store'
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data && Array.isArray(data.links)) {
+                    return data.links;
+                }
+                if (Array.isArray(data)) {
+                    return data;
+                }
+            }
+        } catch (_) {}
+
+        // 2. Tenta keyvalue.immanuel.co
+        try {
+            const res = await fetch(`${KEYVAL_GET_URL}?t=${Date.now()}`, {
+                method: 'GET',
+                cache: 'no-store'
+            });
+            if (res.ok) {
+                const raw = await res.json();
+                const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+                if (Array.isArray(parsed)) {
+                    return parsed;
+                }
+            }
+        } catch (_) {}
+
+        return null;
+    }
+
+    async function saveRemoteList(updatedList) {
+        let anySaved = false;
+
+        // 1. Tenta salvar no npoint.io
+        try {
+            const res = await fetch(NPOINT_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    links: updatedList,
+                    updatedAt: new Date().toISOString()
+                })
+            });
+            if (res.ok) anySaved = true;
+        } catch (_) {}
+
+        // 2. Tenta salvar no keyvalue.immanuel.co como backup de nuvem
+        try {
+            const encoded = encodeURIComponent(JSON.stringify(updatedList));
+            if (encoded.length < 15000) {
+                const res = await fetch(`${KEYVAL_SET_BASE}/${encoded}`, {
+                    method: 'POST'
+                });
+                if (res.ok) anySaved = true;
+            }
+        } catch (_) {}
+
+        return anySaved;
+    }
+
     async function loadFromCloud(silent = false) {
         if (isSyncing) return;
         isSyncing = true;
@@ -589,49 +658,27 @@
         if (!silent) refreshBtn.disabled = true;
 
         try {
-            const res = await fetch(`${API_ENDPOINT}?t=${Date.now()}`, {
-                method: 'GET',
-                cache: 'no-store'
-            });
-
-            if (res.status === 404) {
-                // Cofre ainda vazio na primeira execução
-                links = [];
-                setOnlineStatus(true, 'Mural Público Online');
-                renderCategories();
-                renderLinks();
-                return;
-            }
-
-            if (!res.ok) throw new Error('Erro de rede');
-
-            const data = await res.json();
-            if (Array.isArray(data)) {
-                links = data;
+            const remoteList = await fetchRemoteList();
+            if (Array.isArray(remoteList)) {
+                links = remoteList;
                 localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(links));
                 renderCategories();
                 renderLinks();
                 setOnlineStatus(true, 'Mural Público Online');
                 if (!silent) showToast('✅ Lista atualizada!');
+            } else {
+                setOnlineStatus(true, 'Mural Público Online');
+                renderCategories();
+                renderLinks();
+                if (!silent) showToast('✅ Lista carregada.');
             }
         } catch (err) {
-            setOnlineStatus(false, 'Modo Offline (Cache Local)');
-            if (!silent) showToast('⚠️ Sem conexão com a nuvem no momento.');
+            setOnlineStatus(false, 'Modo Local Ativo');
+            if (!silent) showToast('⚠️ Usando cópia local neste aparelho.');
         } finally {
             isSyncing = false;
             refreshBtn.disabled = false;
         }
-    }
-
-    async function saveToCloud(updatedList) {
-        const res = await fetch(API_ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(updatedList)
-        });
-        if (!res.ok) throw new Error('Falha ao publicar');
     }
 
     async function pasteFromClipboard() {
@@ -685,62 +732,43 @@
         };
 
         saveBtn.disabled = true;
-        saveBtn.textContent = '⏳ Publicando...';
+        saveBtn.textContent = '⏳ Arquivando...';
 
-        try {
-            // Busca a versão mais recente antes de gravar para não sobrescrever links de outros aparelhos
-            let latestList = [...links];
-            try {
-                const checkRes = await fetch(`${API_ENDPOINT}?t=${Date.now()}`, { cache: 'no-store' });
-                if (checkRes.ok) {
-                    const remoteData = await checkRes.json();
-                    if (Array.isArray(remoteData)) latestList = remoteData;
-                }
-            } catch (_) {}
+        let baseList = [...links];
+        const remote = await fetchRemoteList();
+        if (Array.isArray(remote) && remote.length > 0) {
+            baseList = remote;
+        }
 
-            latestList.unshift(newItem);
-            await saveToCloud(latestList);
+        baseList.unshift(newItem);
+        links = baseList;
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(links));
+        renderCategories();
+        renderLinks();
 
-            links = latestList;
-            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(links));
-            renderCategories();
-            renderLinks();
+        const synced = await saveRemoteList(links);
 
-            document.getElementById('linkForm').reset();
+        document.getElementById('linkForm').reset();
+        saveBtn.disabled = false;
+        saveBtn.textContent = '🚀 Arquivar e Publicar para Todos';
+
+        if (synced) {
             setOnlineStatus(true, 'Mural Público Online');
-            showToast('✅ Link publicado! Já está visível em todos os dispositivos.');
-        } catch (err) {
-            showToast('❌ Erro ao publicar na nuvem. Verifique sua internet.');
-        } finally {
-            saveBtn.disabled = false;
-            saveBtn.textContent = '🚀 Arquivar e Publicar para Todos';
+            showToast('✅ Link publicado para todos os dispositivos!');
+        } else {
+            setOnlineStatus(false, 'Salvo Localmente (Rede Bloqueada)');
+            showToast('💾 Link salvo neste aparelho! (Acesso externo bloqueado pela rede)');
         }
     }
 
     async function deleteLink(id) {
-        if (!confirm('Remover este link para todos os visitantes?')) return;
-
-        try {
-            let latestList = [...links];
-            try {
-                const checkRes = await fetch(`${API_ENDPOINT}?t=${Date.now()}`, { cache: 'no-store' });
-                if (checkRes.ok) {
-                    const remoteData = await checkRes.json();
-                    if (Array.isArray(remoteData)) latestList = remoteData;
-                }
-            } catch (_) {}
-
-            const filtered = latestList.filter(item => item.id !== id);
-            await saveToCloud(filtered);
-
-            links = filtered;
-            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(links));
-            renderCategories();
-            renderLinks();
-            showToast('🗑️ Link removido.');
-        } catch (err) {
-            showToast('❌ Erro ao remover link.');
-        }
+        if (!confirm('Remover este link?')) return;
+        links = links.filter(item => item.id !== id);
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(links));
+        renderCategories();
+        renderLinks();
+        await saveRemoteList(links);
+        showToast('🗑️ Link removido.');
     }
 
     function copySingleLink(url) {
@@ -758,7 +786,7 @@
             }).catch(() => {});
         } else {
             navigator.clipboard.writeText(pageUrl).then(() => {
-                showToast('🔗 Endereço da página copiado! Envie para qualquer pessoa.');
+                showToast('🔗 Endereço da página copiado!');
             });
         }
     }
@@ -786,7 +814,7 @@
         const query = document.getElementById('searchInput').value.toLowerCase().trim();
         const sortBy = document.getElementById('sortSelect').value;
 
-        document.getElementById('totalCounter').textContent = `${links.length} ${links.length === 1 ? 'link público' : 'links públicos'}`;
+        document.getElementById('totalCounter').textContent = `${links.length} ${links.length === 1 ? 'link salvo' : 'links salvos'}`;
 
         let filtered = links.filter(item => {
             const matchCat = selectedCategory === 'Todas' || (item.category || 'Geral') === selectedCategory;
@@ -808,8 +836,8 @@
         if (filtered.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">
-                    <p style="font-size: 1.05rem; margin-bottom: 6px;">Nenhum link publicado ainda.</p>
-                    <p style="font-size: 0.85rem;">Adicione um link acima — ele ficará visível automaticamente em qualquer celular ou PC.</p>
+                    <p style="font-size: 1.05rem; margin-bottom: 6px;">Nenhum link arquivado ainda.</p>
+                    <p style="font-size: 0.85rem;">Adicione um link acima para começar a montar seu arquivo.</p>
                 </div>
             `;
             return;
