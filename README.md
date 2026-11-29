@@ -1,58 +1,36 @@
-# LinkVault — Arquivador Universal de Links Web
+# LinkVault — Mural Público de Links (Zero Configuração)
 
-Aplicação web leve, responsiva e de arquivo único (`index.html`) para salvar, organizar e compartilhar links de páginas web a partir de qualquer **celular (Android/iOS), PC ou navegador**, permitindo que **qualquer pessoa visualize** os links arquivados.
-
----
-
-## Principais Recursos
-
-- **Compatibilidade Universal:** Funciona em qualquer navegador moderno (Chrome, Safari, Edge, Firefox) no celular ou computador, sem necessidade de instalar aplicativos.
-- **Compartilhamento Público Instantâneo (Sem Servidor):** Gera um link direto (`#data=...`) com todos os links compactados na própria URL. Qualquer pessoa que abrir o link visualiza e importa a coleção imediatamente.
-- **Sincronização Global em Nuvem (Opcional e Gratuita):** Integração nativa com **JSONBin.io**. Ao configurar um `Bin ID` público, qualquer link salvo no celular aparece automaticamente no PC e para qualquer visitante que acessar a página via `?bin=SEU_BIN_ID`.
-- **Produtividade Rápida:** Botão de colar da área de transferência (`📋 Colar`), detecção automática de favicon, busca instantânea, filtro por categorias e ordenação.
-- **Backup Portátil:** Exportação e importação completa em formato `.json`.
+Página web de arquivo único (`index.html`) pronta para uso imediato. Qualquer link arquivado a partir de qualquer **celular, PC ou navegador** é salvo diretamente na nuvem pública e aparece **automaticamente para qualquer outra pessoa** que abrir a página — sem cadastro, sem senhas e sem precisar configurar chaves de API.
 
 ---
 
-## Como Hospedar para Qualquer Pessoa Acessar
+## Como Funciona
 
-Para que qualquer pessoa na internet possa abrir sua página de qualquer celular ou PC:
-
-1. Crie um repositório público no **GitHub** (ex: `meus-links`).
-2. Envie o arquivo `index.html` e este `README.md` para a raiz do repositório.
-3. Acesse **Settings > Pages** no repositório, selecione a branch `main` (pasta `/root`) e clique em **Save**.
-4. Em poucos segundos, sua página estará online em:
-   `https://seu-usuario.github.io/meus-links/`
+- **Zero Processo para Visitantes e Usuários:** Basta abrir a página (`index.html` hospedado), colar o link e clicar em **🚀 Arquivar e Publicar para Todos**.
+- **Visível em Qualquer Aparelho:** O armazenamento em nuvem já vem pré-ativado no código. Quando você salva no celular, o link aparece na hora no PC e no celular de qualquer outra pessoa que acessar o mesmo endereço.
+- **Atualização Automática:** A página verifica novos links a cada 15 segundos e também possui botão manual **🔄 Atualizar**.
 
 ---
 
-## Como Sincronizar Entre Celular, PC e Visitantes (Nuvem)
+## Como Publicar Online (GitHub Pages)
 
-Por padrão, os links ficam salvos no armazenamento local do navegador (`localStorage`) e podem ser enviados a outras pessoas pelo botão **🔗 Compartilhar**.
-
-Caso queira um **mural público em tempo real** atualizado de qualquer aparelho:
-
-1. Crie uma conta gratuita em [jsonbin.io](https://jsonbin.io/).
-2. Crie um novo **Bin** com o conteúdo inicial:
-   ```json
-   {
-     "links": []
-   }
-   ```
-3. Defina o Bin como **Public** (para que qualquer pessoa possa ler sem precisar de senha).
-4. Na página **LinkVault**, clique em **☁️ Nuvem / Backup**, cole o **Bin ID** e sua **X-Master-Key** (apenas no seu aparelho de administração) e salve.
-5. Compartilhe a URL no formato:
-   `https://seu-usuario.github.io/meus-links/?bin=SEU_BIN_ID`
-   Qualquer visitante abrirá a página já carregando todos os seus links em modo de visualização pública.
+1. Suba os arquivos `index.html` e `README.md` para o seu repositório no GitHub (substituindo os arquivos antigos, se houver).
+2. Abra a URL do seu GitHub Pages (ex: `https://seu-usuario.github.io/seu-repositorio/`).
+3. Compartilhe esse mesmo endereço com qualquer pessoa. Todos verão exatamente os mesmos links em tempo real.
 
 ---
 
-## Estrutura do Pacote
+## Dica Opcional: Criar Seu Próprio Mural Exclusivo
 
-- `index.html`: Código-fonte completo (HTML5, CSS3 Dark Mode responsivo e JavaScript puro sem dependências externas).
-- `README.md`: Guia de implantação, compartilhamento e sincronização.
+O código já vem funcionando imediatamente com um identificador padrão. Caso queira isolar sua lista para que apenas quem tiver o endereço da sua página veja e publique nela, abra o `index.html` e altere o texto da linha:
+
+```javascript
+const PUBLIC_BUCKET_ID = 'linkvault_public_board_2026_v2';
+```
+
+Para qualquer nome único de sua escolha (por exemplo: `'meu_arquivo_links_998877'`).
 
 ---
 
-**Versão:** 1.0.0  
+**Versão:** 2.0.0  
 **Data:** 28/11/2026
