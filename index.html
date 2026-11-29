@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>LinkVault — Arquivo Público de Links</title>
+    <title>LinkVault — Arquivo de Links</title>
     <style>
         :root {
             --bg-primary: #0d1117;
@@ -128,11 +128,6 @@
             transform: scale(0.98);
         }
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
         button.primary {
             background-color: var(--accent);
             border-color: var(--accent);
@@ -142,6 +137,13 @@
 
         button.primary:hover {
             background-color: var(--accent-hover);
+        }
+
+        button.success {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: #ffffff;
+            font-weight: 600;
         }
 
         button.danger {
@@ -397,7 +399,7 @@
             bottom: 20px;
             right: 20px;
             left: 20px;
-            max-width: 440px;
+            max-width: 480px;
             margin: 0 auto;
             background: #1f6feb;
             color: #fff;
@@ -443,17 +445,14 @@
                 <h1>LinkVault</h1>
                 <div class="live-badge" id="statusBadge">
                     <span class="dot" id="statusDot"></span>
-                    <span id="statusText">Mural Público Online</span>
+                    <span id="statusText">Link Compartilhável Instantâneo</span>
                 </div>
             </div>
         </div>
 
         <div class="header-actions">
-            <button type="button" onclick="copyPageUrl()" title="Copiar endereço desta página">
-                🔗 Copiar Link da Página
-            </button>
-            <button type="button" onclick="exportJSON()" title="Baixar backup JSON">
-                ⬇️ Backup
+            <button type="button" onclick="copyShareLink()" class="success" title="Copiar link pronto com todos os arquivados para enviar a qualquer pessoa">
+                📤 Copiar Link Para Enviar
             </button>
             <button type="button" onclick="triggerLoadJSON()" title="Carregar arquivo JSON de links">
                 📂 Carregar
@@ -467,7 +466,7 @@
     <!-- Formulário para Arquivar Link -->
     <section class="card">
         <div class="card-title">
-            <span>➕ Publicar Novo Link</span>
+            <span>➕ Colar e Arquivar Link</span>
             <span style="font-size: 0.78rem; color: var(--text-secondary);" id="totalCounter">Carregando...</span>
         </div>
         <form id="linkForm" onsubmit="handleSaveLink(event)">
@@ -504,8 +503,8 @@
                 </div>
             </div>
 
-            <div style="margin-top: 14px; display: flex; gap: 10px; justify-content: flex-end;">
-                <button type="submit" class="primary" id="saveBtn">🚀 Arquivar e Publicar para Todos</button>
+            <div style="margin-top: 14px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+                <button type="submit" class="primary" id="saveBtn">💾 Arquivar Link</button>
             </div>
         </form>
     </section>
@@ -520,7 +519,7 @@
             <option value="oldest">Mais antigos</option>
             <option value="alpha">Ordem alfabética</option>
         </select>
-        <button type="button" onclick="loadFromCloud(false)" id="refreshBtn">🔄 Atualizar</button>
+        <button type="button" onclick="loadFromUrlOrLocal(false)" id="refreshBtn">🔄 Atualizar</button>
     </div>
 
     <div class="category-pills" id="categoryPills"></div>
@@ -531,140 +530,157 @@
 
 <div id="toast" class="toast"></div>
 
-<footer id="staticFooter">Criado por: Fernando Sato - Versão 1.1 - 28/11/2026 23:59</footer>
+<footer id="staticFooter">Criado por: Fernando Sato - Versão 1.4 - 29/11/2026 00:15</footer>
+
+<script id="embedded-links-data" type="application/json">
+[
+  {
+    "id": "link-1",
+    "url": "https://satoclaro.github.io/Teste/",
+    "title": "Trabalho",
+    "category": "Ferramentas",
+    "notes": "Controle 2.0",
+    "createdAt": "2026-11-28T23:54:00.000Z"
+  }
+]
+</script>
 
 <script>
     /**
-     * Armazenamento público multi-provedor com leitura via JSONP/Fetch e escrita resiliente,
-     * mantendo cache local para não perder nenhum link em redes com restrição de saída.
+     * Solução direta sem depender de APIs externas bloqueadas nem de subir arquivo:
+     * - Ao abrir a página, ela lê automaticamente os links enviados na URL (#d=...),
+     *   os links embutidos e os salvos no navegador.
+     * - Ao colar e arquivar um link, ele já atualiza o endereço da página (#d=...) e
+     *   permite copiar com 1 toque ("📤 Copiar Link Para Enviar") para qualquer pessoa
+     *   ver em qualquer celular ou PC na hora, sem fazer nada.
      */
-    const BOARD_ID = 'linkvault_sato_public_v11';
-    const NPOINT_URL = 'https://api.npoint.io/8c4f1a92b7d3e501f6a8';
-    const KEYVAL_GET_URL = `https://keyvalue.immanuel.co/api/KeyVal/GetValue/${BOARD_ID}`;
-    const KEYVAL_SET_BASE = `https://keyvalue.immanuel.co/api/KeyVal/UpdateValue/${BOARD_ID}`;
-    const LOCAL_CACHE_KEY = 'linkvault_cache_v11';
+    const LOCAL_STORAGE_KEY = 'linkvault_local_links_v14';
 
     let links = [];
     let selectedCategory = 'Todas';
-    let isSyncing = false;
 
-    document.addEventListener('DOMContentLoaded', async () => {
+    function encodeDataToHash(list) {
         try {
-            const cached = localStorage.getItem(LOCAL_CACHE_KEY);
-            if (cached) {
-                links = JSON.parse(cached);
-                renderCategories();
-                renderLinks();
+            const jsonStr = JSON.stringify(list);
+            const bytes = new TextEncoder().encode(jsonStr);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
             }
-        } catch (e) {}
+            return '#d=' + encodeURIComponent(btoa(binary));
+        } catch (_) {
+            return '';
+        }
+    }
 
-        await loadFromCloud(true);
-
-        setInterval(() => {
-            if (!isSyncing && !document.hidden) {
-                loadFromCloud(true);
+    function decodeDataFromHash() {
+        try {
+            const hash = window.location.hash || '';
+            if (!hash.startsWith('#d=')) return null;
+            const b64 = decodeURIComponent(hash.slice(3));
+            const binary = atob(b64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
             }
-        }, 15000);
+            const jsonStr = new TextDecoder().decode(bytes);
+            const parsed = JSON.parse(jsonStr);
+            return Array.isArray(parsed) ? parsed : null;
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function getEmbeddedLinks() {
+        try {
+            const el = document.getElementById('embedded-links-data');
+            if (!el) return [];
+            const parsed = JSON.parse(el.textContent);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function mergeLinks(primaryList, secondaryList) {
+        const map = new Map();
+        const addAll = (arr) => {
+            (Array.isArray(arr) ? arr : []).forEach(item => {
+                if (item && item.url) {
+                    const norm = normalizeUrl(item.url);
+                    const key = norm + '::' + (item.title || '') + '::' + (item.notes || '');
+                    if (!map.has(key)) {
+                        map.set(key, {
+                            id: item.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+                            url: norm,
+                            title: item.title || extractDomain(norm) || norm,
+                            category: item.category || 'Geral',
+                            notes: item.notes || '',
+                            createdAt: item.createdAt || new Date().toISOString()
+                        });
+                    }
+                }
+            });
+        };
+        addAll(primaryList);
+        addAll(secondaryList);
+        return Array.from(map.values());
+    }
+
+    function syncHashQuietly() {
+        const newHash = encodeDataToHash(links);
+        if (newHash && window.location.hash !== newHash) {
+            try {
+                history.replaceState(null, '', newHash);
+            } catch (_) {
+                window.location.hash = newHash;
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadFromUrlOrLocal(true);
     });
+
+    window.addEventListener('hashchange', () => {
+        loadFromUrlOrLocal(true);
+    });
+
+    function loadFromUrlOrLocal(silent = false) {
+        const fromHash = decodeDataFromHash();
+        const embedded = getEmbeddedLinks();
+        let fromLocal = [];
+
+        try {
+            const localRaw = localStorage.getItem(LOCAL_STORAGE_KEY);
+            if (localRaw) {
+                const parsedLocal = JSON.parse(localRaw);
+                if (Array.isArray(parsedLocal)) fromLocal = parsedLocal;
+            }
+        } catch (_) {}
+
+        if (fromHash && fromHash.length > 0) {
+            // Prioriza os links recebidos no link compartilhado para quem abrir ver exatamente o que foi enviado
+            links = mergeLinks(fromHash, embedded);
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(links));
+        } else {
+            links = mergeLinks(fromLocal, embedded);
+            if (links.length > 0) {
+                syncHashQuietly();
+            }
+        }
+
+        renderCategories();
+        renderLinks();
+        if (!silent) showToast('✅ Lista carregada!');
+    }
 
     function showToast(msg) {
         const toast = document.getElementById('toast');
         toast.textContent = msg;
         toast.classList.add('show');
         clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
-    }
-
-    function setOnlineStatus(online, label) {
-        const dot = document.getElementById('statusDot');
-        const text = document.getElementById('statusText');
-        dot.style.backgroundColor = online ? '#3fb950' : '#d29922';
-        dot.style.boxShadow = online ? '0 0 8px #3fb950' : 'none';
-        text.textContent = label;
-    }
-
-    async function fetchRemoteList() {
-        try {
-            const res = await fetch(`${NPOINT_URL}?t=${Date.now()}`, {
-                method: 'GET',
-                cache: 'no-store'
-            });
-            if (res.ok) {
-                const data = await res.json();
-                if (data && Array.isArray(data.links)) return data.links;
-                if (Array.isArray(data)) return data;
-            }
-        } catch (_) {}
-
-        try {
-            const res = await fetch(`${KEYVAL_GET_URL}?t=${Date.now()}`, {
-                method: 'GET',
-                cache: 'no-store'
-            });
-            if (res.ok) {
-                const raw = await res.json();
-                const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-                if (Array.isArray(parsed)) return parsed;
-            }
-        } catch (_) {}
-
-        return null;
-    }
-
-    async function saveRemoteList(updatedList) {
-        let anySaved = false;
-
-        try {
-            const res = await fetch(NPOINT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    links: updatedList,
-                    updatedAt: new Date().toISOString()
-                })
-            });
-            if (res.ok) anySaved = true;
-        } catch (_) {}
-
-        try {
-            const encoded = encodeURIComponent(JSON.stringify(updatedList));
-            if (encoded.length < 15000) {
-                const res = await fetch(`${KEYVAL_SET_BASE}/${encoded}`, { method: 'POST' });
-                if (res.ok) anySaved = true;
-            }
-        } catch (_) {}
-
-        return anySaved;
-    }
-
-    async function loadFromCloud(silent = false) {
-        if (isSyncing) return;
-        isSyncing = true;
-        const refreshBtn = document.getElementById('refreshBtn');
-        if (!silent) refreshBtn.disabled = true;
-
-        try {
-            const remoteList = await fetchRemoteList();
-            if (Array.isArray(remoteList)) {
-                links = remoteList;
-                localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(links));
-                renderCategories();
-                renderLinks();
-                setOnlineStatus(true, 'Mural Público Online');
-                if (!silent) showToast('✅ Lista atualizada!');
-            } else {
-                setOnlineStatus(true, 'Mural Público Online');
-                renderCategories();
-                renderLinks();
-                if (!silent) showToast('✅ Lista carregada.');
-            }
-        } catch (err) {
-            setOnlineStatus(false, 'Modo Local Ativo');
-            if (!silent) showToast('⚠️ Usando cópia local neste aparelho.');
-        } finally {
-            isSyncing = false;
-            refreshBtn.disabled = false;
-        }
+        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
     }
 
     async function pasteFromClipboard() {
@@ -697,9 +713,8 @@
         }
     }
 
-    async function handleSaveLink(e) {
+    function handleSaveLink(e) {
         e.preventDefault();
-        const saveBtn = document.getElementById('saveBtn');
         const urlRaw = document.getElementById('urlInput').value;
         const titleRaw = document.getElementById('titleInput').value.trim();
         const categoryRaw = document.getElementById('categoryInput').value.trim() || 'Geral';
@@ -717,43 +732,23 @@
             createdAt: new Date().toISOString()
         };
 
-        saveBtn.disabled = true;
-        saveBtn.textContent = '⏳ Arquivando...';
-
-        let baseList = [...links];
-        const remote = await fetchRemoteList();
-        if (Array.isArray(remote) && remote.length > 0) {
-            baseList = remote;
-        }
-
-        baseList.unshift(newItem);
-        links = baseList;
-        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(links));
+        links.unshift(newItem);
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(links));
+        syncHashQuietly();
         renderCategories();
         renderLinks();
-
-        const synced = await saveRemoteList(links);
 
         document.getElementById('linkForm').reset();
-        saveBtn.disabled = false;
-        saveBtn.textContent = '🚀 Arquivar e Publicar para Todos';
-
-        if (synced) {
-            setOnlineStatus(true, 'Mural Público Online');
-            showToast('✅ Link publicado para todos os dispositivos!');
-        } else {
-            setOnlineStatus(false, 'Salvo Localmente (Rede Bloqueada)');
-            showToast('💾 Link salvo neste aparelho! (Acesso externo bloqueado pela rede)');
-        }
+        showToast('💾 Link arquivado! Toque em "Copiar Link Para Enviar" para mandar a qualquer pessoa.');
     }
 
-    async function deleteLink(id) {
+    function deleteLink(id) {
         if (!confirm('Remover este link?')) return;
         links = links.filter(item => item.id !== id);
-        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(links));
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(links));
+        syncHashQuietly();
         renderCategories();
         renderLinks();
-        await saveRemoteList(links);
         showToast('🗑️ Link removido.');
     }
 
@@ -763,17 +758,34 @@
         });
     }
 
-    function copyPageUrl() {
-        const pageUrl = window.location.href;
+    function buildShareUrl() {
+        const base = window.location.href.split('#')[0];
+        return base + encodeDataToHash(links);
+    }
+
+    function copyShareLink() {
+        const shareUrl = buildShareUrl();
         if (navigator.share) {
             navigator.share({
                 title: 'LinkVault — Links Arquivados',
-                url: pageUrl
-            }).catch(() => {});
-        } else {
-            navigator.clipboard.writeText(pageUrl).then(() => {
-                showToast('🔗 Endereço da página copiado!');
+                url: shareUrl
+            }).catch(() => {
+                copyTextFallback(shareUrl);
             });
+        } else {
+            copyTextFallback(shareUrl);
+        }
+    }
+
+    function copyTextFallback(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('📤 Link copiado! Quem abrir verá todos os links na hora.');
+            }).catch(() => {
+                prompt('Copie o link abaixo para enviar:', text);
+            });
+        } else {
+            prompt('Copie o link abaixo para enviar:', text);
         }
     }
 
@@ -800,7 +812,7 @@
         const query = document.getElementById('searchInput').value.toLowerCase().trim();
         const sortBy = document.getElementById('sortSelect').value;
 
-        document.getElementById('totalCounter').textContent = `${links.length} ${links.length === 1 ? 'link salvo' : 'links salvos'}`;
+        document.getElementById('totalCounter').textContent = `${links.length} ${links.length === 1 ? 'link arquivado' : 'links arquivados'}`;
 
         let filtered = links.filter(item => {
             const matchCat = selectedCategory === 'Todas' || (item.category || 'Geral') === selectedCategory;
@@ -823,7 +835,7 @@
             container.innerHTML = `
                 <div class="empty-state">
                     <p style="font-size: 1.05rem; margin-bottom: 6px;">Nenhum link arquivado ainda.</p>
-                    <p style="font-size: 0.85rem;">Adicione um link acima para começar a montar seu arquivo.</p>
+                    <p style="font-size: 0.85rem;">Cole um link acima e clique em Arquivar Link.</p>
                 </div>
             `;
             return;
@@ -881,17 +893,6 @@
             .replace(/'/g, '&#039;');
     }
 
-    function exportJSON() {
-        const blob = new Blob([JSON.stringify(links, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `linkvault-backup-${new Date().toISOString().slice(0,10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('⬇️ Backup baixado!');
-    }
-
     function triggerLoadJSON() {
         document.getElementById('loadFileInput').click();
     }
@@ -901,48 +902,24 @@
         if (!file) return;
 
         const reader = new FileReader();
-        reader.onload = async (ev) => {
+        reader.onload = (ev) => {
             try {
                 const parsed = JSON.parse(ev.target.result);
                 const incoming = Array.isArray(parsed)
                     ? parsed
                     : (parsed && Array.isArray(parsed.links) ? parsed.links : null);
 
-                if (!incoming) {
-                    throw new Error('Estrutura JSON inválida');
-                }
+                if (!incoming) throw new Error('JSON inválido');
 
-                const existingUrls = new Set(links.map(item => item.url));
-                let addedCount = 0;
+                const prevLen = links.length;
+                links = mergeLinks(links, incoming);
+                const addedCount = links.length - prevLen;
 
-                incoming.forEach(rawItem => {
-                    if (rawItem && rawItem.url) {
-                        const normUrl = normalizeUrl(rawItem.url);
-                        if (!existingUrls.has(normUrl)) {
-                            links.unshift({
-                                id: rawItem.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
-                                url: normUrl,
-                                title: rawItem.title || extractDomain(normUrl) || normUrl,
-                                category: rawItem.category || 'Geral',
-                                notes: rawItem.notes || '',
-                                createdAt: rawItem.createdAt || new Date().toISOString()
-                            });
-                            existingUrls.add(normUrl);
-                            addedCount++;
-                        }
-                    }
-                });
-
-                localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(links));
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(links));
+                syncHashQuietly();
                 renderCategories();
                 renderLinks();
-
-                const synced = await saveRemoteList(links);
-                if (synced) {
-                    showToast(`📂 ${addedCount} link(s) carregado(s) e publicado(s)!`);
-                } else {
-                    showToast(`📂 ${addedCount} link(s) carregado(s) localmente!`);
-                }
+                showToast(`📂 ${addedCount} link(s) carregado(s)!`);
             } catch (err) {
                 showToast('❌ Arquivo JSON inválido.');
             } finally {

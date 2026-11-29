@@ -1,24 +1,15 @@
-# LinkVault — Mural Público de Links
+# LinkVault — Arquivador e Visualizador Instantâneo de Links (Versão 1.4)
 
-Página web de arquivo único (`index.html`) para arquivar e visualizar links de páginas web a partir de qualquer celular, PC ou navegador.
-
----
-
-## Recursos Incluídos
-
-- **Arquivamento de links:** Salva URL, título, categoria e observação com busca instantânea, filtro por categoria e ordenação.
-- **Botão Carregar (`📂 Carregar`):** Importa arquivos `.json` de links salvos anteriormente e mescla com a lista atual sem duplicar URLs.
-- **Botão Backup (`⬇️ Backup`):** Baixa uma cópia em `.json` de todos os links arquivados.
-- **Rodapé estático:** `Criado por: Fernando Sato - Versão 1.1 - 28/11/2026 23:59`
+Solução direta sem depender de APIs externas bloqueadas nem de subir arquivos toda vez que arquivar um link.
 
 ---
 
-## Como Publicar
+## Como Funciona Para Você e Para Quem Vai Ver
 
-1. Extraia o `index.html` e o `README.md` do arquivo `.zip`.
-2. Envie os arquivos para o repositório do GitHub Pages.
-3. Abra a URL publicada em qualquer dispositivo ou navegador.
+1. **Cole e arquive:** Cole a URL, preencha o que quiser e clique em **💾 Arquivar Link**.
+2. **Envie com 1 toque:** Clique em **📤 Copiar Link Para Enviar** e mande pelo WhatsApp, navegador ou onde quiser.
+3. **Quem abrir vê na hora:** Em qualquer celular, PC ou navegador, ao abrir o link enviado, todos os links arquivados já aparecem prontos na tela sem precisar fazer nada, sem importar arquivo e sem depender de servidor externo bloqueado.
 
 ---
 
-Criado por: Fernando Sato - Versão 1.1 - 28/11/2026 23:59
+Criado por: Fernando Sato - Versão 1.4 - 29/11/2026 00:15
