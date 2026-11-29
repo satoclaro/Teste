@@ -397,7 +397,7 @@
             bottom: 20px;
             right: 20px;
             left: 20px;
-            max-width: 420px;
+            max-width: 440px;
             margin: 0 auto;
             background: #1f6feb;
             color: #fff;
@@ -420,6 +420,7 @@
 
         footer {
             max-width: 960px;
+            width: 100%;
             margin: 30px auto 0;
             padding: 16px;
             text-align: center;
@@ -451,9 +452,13 @@
             <button type="button" onclick="copyPageUrl()" title="Copiar endereço desta página">
                 🔗 Copiar Link da Página
             </button>
-            <button type="button" onclick="exportJSON()" title="Baixar cópia de segurança">
+            <button type="button" onclick="exportJSON()" title="Baixar backup JSON">
                 ⬇️ Backup
             </button>
+            <button type="button" onclick="triggerLoadJSON()" title="Carregar arquivo JSON de links">
+                📂 Carregar
+            </button>
+            <input type="file" id="loadFileInput" accept=".json,application/json" style="display:none" onchange="handleLoadFile(event)">
         </div>
     </div>
 </header>
@@ -526,23 +531,18 @@
 
 <div id="toast" class="toast"></div>
 
-<footer>
-    LinkVault v2.2.0 • Mural Público Multi-Dispositivo • Atualizado em 28/11/2026
-</footer>
+<footer id="staticFooter">Criado por: Fernando Sato - Versão 1.1 - 28/11/2026 23:59</footer>
 
 <script>
     /**
-     * Armazenamento público multi-provedor com fallback automático:
-     * 1. npoint.io (API JSON pública com CORS liberado)
-     * 2. keyvalue.immanuel.co (API key-value pública com CORS liberado)
-     * 3. localStorage (garantia local no aparelho em caso de bloqueio de rede)
+     * Armazenamento público multi-provedor com leitura via JSONP/Fetch e escrita resiliente,
+     * mantendo cache local para não perder nenhum link em redes com restrição de saída.
      */
-    const ROOM_KEY = 'linkvault_satoclaro_teste_v22';
-    const NPOINT_BIN = '8c4f1a92b7d3e501f6a8';
-    const NPOINT_URL = `https://api.npoint.io/${NPOINT_BIN}`;
-    const KEYVAL_GET_URL = `https://keyvalue.immanuel.co/api/KeyVal/GetValue/${ROOM_KEY}`;
-    const KEYVAL_SET_BASE = `https://keyvalue.immanuel.co/api/KeyVal/UpdateValue/${ROOM_KEY}`;
-    const LOCAL_CACHE_KEY = 'linkvault_cache_v22';
+    const BOARD_ID = 'linkvault_sato_public_v11';
+    const NPOINT_URL = 'https://api.npoint.io/8c4f1a92b7d3e501f6a8';
+    const KEYVAL_GET_URL = `https://keyvalue.immanuel.co/api/KeyVal/GetValue/${BOARD_ID}`;
+    const KEYVAL_SET_BASE = `https://keyvalue.immanuel.co/api/KeyVal/UpdateValue/${BOARD_ID}`;
+    const LOCAL_CACHE_KEY = 'linkvault_cache_v11';
 
     let links = [];
     let selectedCategory = 'Todas';
@@ -572,7 +572,7 @@
         toast.textContent = msg;
         toast.classList.add('show');
         clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
+        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
     }
 
     function setOnlineStatus(online, label) {
@@ -584,7 +584,6 @@
     }
 
     async function fetchRemoteList() {
-        // 1. Tenta npoint.io
         try {
             const res = await fetch(`${NPOINT_URL}?t=${Date.now()}`, {
                 method: 'GET',
@@ -592,16 +591,11 @@
             });
             if (res.ok) {
                 const data = await res.json();
-                if (data && Array.isArray(data.links)) {
-                    return data.links;
-                }
-                if (Array.isArray(data)) {
-                    return data;
-                }
+                if (data && Array.isArray(data.links)) return data.links;
+                if (Array.isArray(data)) return data;
             }
         } catch (_) {}
 
-        // 2. Tenta keyvalue.immanuel.co
         try {
             const res = await fetch(`${KEYVAL_GET_URL}?t=${Date.now()}`, {
                 method: 'GET',
@@ -610,9 +604,7 @@
             if (res.ok) {
                 const raw = await res.json();
                 const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-                if (Array.isArray(parsed)) {
-                    return parsed;
-                }
+                if (Array.isArray(parsed)) return parsed;
             }
         } catch (_) {}
 
@@ -622,13 +614,10 @@
     async function saveRemoteList(updatedList) {
         let anySaved = false;
 
-        // 1. Tenta salvar no npoint.io
         try {
             const res = await fetch(NPOINT_URL, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     links: updatedList,
                     updatedAt: new Date().toISOString()
@@ -637,13 +626,10 @@
             if (res.ok) anySaved = true;
         } catch (_) {}
 
-        // 2. Tenta salvar no keyvalue.immanuel.co como backup de nuvem
         try {
             const encoded = encodeURIComponent(JSON.stringify(updatedList));
             if (encoded.length < 15000) {
-                const res = await fetch(`${KEYVAL_SET_BASE}/${encoded}`, {
-                    method: 'POST'
-                });
+                const res = await fetch(`${KEYVAL_SET_BASE}/${encoded}`, { method: 'POST' });
                 if (res.ok) anySaved = true;
             }
         } catch (_) {}
@@ -904,6 +890,66 @@
         a.click();
         URL.revokeObjectURL(url);
         showToast('⬇️ Backup baixado!');
+    }
+
+    function triggerLoadJSON() {
+        document.getElementById('loadFileInput').click();
+    }
+
+    function handleLoadFile(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+            try {
+                const parsed = JSON.parse(ev.target.result);
+                const incoming = Array.isArray(parsed)
+                    ? parsed
+                    : (parsed && Array.isArray(parsed.links) ? parsed.links : null);
+
+                if (!incoming) {
+                    throw new Error('Estrutura JSON inválida');
+                }
+
+                const existingUrls = new Set(links.map(item => item.url));
+                let addedCount = 0;
+
+                incoming.forEach(rawItem => {
+                    if (rawItem && rawItem.url) {
+                        const normUrl = normalizeUrl(rawItem.url);
+                        if (!existingUrls.has(normUrl)) {
+                            links.unshift({
+                                id: rawItem.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+                                url: normUrl,
+                                title: rawItem.title || extractDomain(normUrl) || normUrl,
+                                category: rawItem.category || 'Geral',
+                                notes: rawItem.notes || '',
+                                createdAt: rawItem.createdAt || new Date().toISOString()
+                            });
+                            existingUrls.add(normUrl);
+                            addedCount++;
+                        }
+                    }
+                });
+
+                localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(links));
+                renderCategories();
+                renderLinks();
+
+                const synced = await saveRemoteList(links);
+                if (synced) {
+                    showToast(`📂 ${addedCount} link(s) carregado(s) e publicado(s)!`);
+                } else {
+                    showToast(`📂 ${addedCount} link(s) carregado(s) localmente!`);
+                }
+            } catch (err) {
+                showToast('❌ Arquivo JSON inválido.');
+            } finally {
+                event.target.value = '';
+            }
+        };
+        reader.readAsText(file);
     }
 </script>
 

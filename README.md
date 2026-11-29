@@ -1,24 +1,24 @@
-# LinkVault — Mural Público de Links (v2.2.0)
+# LinkVault — Mural Público de Links
 
-Página web de arquivo único (`index.html`) para arquivar e compartilhar links a partir de qualquer celular, PC ou navegador.
+Página web de arquivo único (`index.html`) para arquivar e visualizar links de páginas web a partir de qualquer celular, PC ou navegador.
 
 ---
 
-## Como Funciona
+## Recursos Incluídos
 
-- **Publicação Direta:** Insira a URL, opcionalmente adicione título, categoria e observação, e clique em **🚀 Arquivar e Publicar para Todos**.
-- **Sincronização Multi-Dispositivo:** Utiliza endpoints públicos com fallback automático e cache local (`localStorage`) para que a lista continue acessível mesmo se algum serviço externo falhar.
-- **Visualização Universal:** Basta compartilhar o link da página hospedada para que qualquer pessoa abra e consulte os links.
+- **Arquivamento de links:** Salva URL, título, categoria e observação com busca instantânea, filtro por categoria e ordenação.
+- **Botão Carregar (`📂 Carregar`):** Importa arquivos `.json` de links salvos anteriormente e mescla com a lista atual sem duplicar URLs.
+- **Botão Backup (`⬇️ Backup`):** Baixa uma cópia em `.json` de todos os links arquivados.
+- **Rodapé estático:** `Criado por: Fernando Sato - Versão 1.1 - 28/11/2026 23:59`
 
 ---
 
 ## Como Publicar
 
 1. Extraia o `index.html` e o `README.md` do arquivo `.zip`.
-2. Envie os arquivos para o repositório no GitHub Pages.
-3. Acesse a URL publicada e compartilhe com quem quiser.
+2. Envie os arquivos para o repositório do GitHub Pages.
+3. Abra a URL publicada em qualquer dispositivo ou navegador.
 
 ---
 
-**Versão:** 2.2.0  
-**Data:** 28/11/2026
+Criado por: Fernando Sato - Versão 1.1 - 28/11/2026 23:59
