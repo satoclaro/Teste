@@ -1,13 +1,13 @@
 # Guia Passo a Passo — Avaliação no Aplicativo Minha Claro
 
-Página web informativa e responsiva criada para orientar os clientes sobre como avaliar o atendimento técnico realizado no aplicativo **Minha Claro** (ou via Central de Atendimento Claro).
+Página web informativa e responsiva criada para orientar os clientes sobre como avaliar o atendimento técnico realizado no aplicativo **Minha Claro** e oferecer contato direto via WhatsApp.
 
 ---
 
 ## 📋 Conteúdo do Pacote
 
 * `index.html`: Página web de arquivo único contendo toda a estrutura HTML, estilização CSS responsiva e interatividade JavaScript.
-* `README.md`: Documentação de uso, estrutura e publicação do projeto.
+* `README.md`: Documentação de uso, estrutura e histórico de versões do projeto.
 
 ---
 
@@ -18,24 +18,25 @@ Página web informativa e responsiva criada para orientar os clientes sobre como
 2. Abra o arquivo `index.html` diretamente em qualquer navegador web (Google Chrome, Edge, Safari, Firefox) no celular ou computador.
 
 ### 2. Hospedagem no GitHub Pages
-1. Crie um repositório no GitHub (ex.: `avaliacao-minha-claro`).
+1. Crie ou acesse seu repositório no GitHub.
 2. Faça o upload dos arquivos `index.html` e `README.md` na raiz do repositório.
-3. Acesse **Settings > Pages**.
-4. Em **Source**, selecione a branch `main` e a pasta `/ (root)`, e clique em **Save**.
-5. Compartilhe o link gerado diretamente com os clientes via WhatsApp após o atendimento.
+3. Acesse **Settings > Pages**, selecione a branch `main` e a pasta `/ (root)`, e salve.
+4. Compartilhe o link gerado com os clientes após o atendimento.
 
 ---
 
-## 🛠️ Funcionalidades
+## 🛠️ Alterações Realizadas (Versão 1.1)
 
-* **Passo a Passo Visual (1 a 5):** Guia direto desde a abertura do app **Minha Claro** até o registro da nota em **Suporte > Minhas Visitas**.
-* **Simulação Interativa:** Tela ilustrativa do aplicativo com estrelas clicáveis para demonstração visual.
-* **Alternativa sem Aplicativo:** Instrução clara para clientes que preferem avaliar pela **Central de Atendimento Claro**.
-* **Layout Responsivo:** Adapta-se automaticamente a telas de smartphones e desktops.
+* **Topo reorganizado:** Removido o cartão de crachá inicial; a apresentação do técnico **Fernando Massahiro Sato** aparece primeiro, seguida pelo destaque **"Sua avaliação é muito importante!"** e a nota **de 9 a 10**.
+* **Passo a passo limpo:** Removido o bloco lateral *"Não tem o aplicativo?"*, mantendo apenas o guia de 5 passos e a tela interativa do app **Minha Claro**.
+* **Agradecimento enxuto:** Mantida exclusivamente a faixa **"Obrigado pela confiança! Sua opinião faz toda a diferença."**.
+* **Contato direto via WhatsApp:** Substituído o fluxo inferior por uma seção interativa para enviar mensagem diretamente para o número **(11) 91520-6585**.
+* **Navegação no fim da página:** Adicionados os links **Dicas** e **Links**.
+* **Rodapé estático atualizado:** `Criado por: Fernando Sato - Versão 1.1 - 30/11/2026 02:15`.
 
 ---
 
 ## 👤 Identificação Técnica
 
-* **Técnico:** Fernando Massahiro Sato — Técnico de Telecomunicações
-* **Versão:** v1.0.0 (30/11/2026)
+* **Criado por:** Fernando Sato
+* **Versão atual:** 1.1 — 30/11/2026 02:15
