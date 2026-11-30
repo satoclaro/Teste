@@ -1,24 +1,41 @@
-# Sport Club Corinthians Paulista — Landing Page
+# Guia Passo a Passo — Avaliação no Aplicativo Minha Claro
 
-Landing page responsiva e moderna dedicada ao **Sport Club Corinthians Paulista**, reunindo a trajetória histórica, sala de troféus, ídolos eternos, jogos memoráveis, galeria de fotos e wallpapers para download.
+Página web informativa e responsiva criada para orientar os clientes sobre como avaliar o atendimento técnico realizado no aplicativo **Minha Claro** (ou via Central de Atendimento Claro).
 
-## Estrutura do Projeto
+---
 
-- `index.html`: Página principal completa (HTML5, Tailwind CSS via CDN, Font Awesome Icons e JavaScript puro para navegação responsiva, lightbox de fotos e gerador dinâmico de wallpapers em HD).
-- `README.md`: Documentação do projeto.
+## 📋 Conteúdo do Pacote
 
-## Seções Incluídas
+* `index.html`: Página web de arquivo único contendo toda a estrutura HTML, estilização CSS responsiva e interatividade JavaScript.
+* `README.md`: Documentação de uso, estrutura e publicação do projeto.
 
-1. **Início (Hero):** Escudo oficial, lema do clube e números principais (Mundiais FIFA, Libertadores Invicta, Brasileirões e Paulistões).
-2. **História:** Fundação no Bom Retiro em 1º de setembro de 1910, Democracia Corinthiana e linha do tempo.
-3. **Títulos:** Destaque para o Bicampeonato Mundial da FIFA (2000 e 2012) e contagem completa das conquistas nacionais, internacionais e estaduais.
-4. **Ídolos:** Perfis de Sócrates, Cássio, Marcelinho Carioca, Roberto Rivellino, Neto e Ronaldo Fenômeno.
-5. **Jogos Históricos:** Fichas e relatos das finais contra Chelsea (2012), Boca Juniors (2012) e Ponte Preta (1977).
-6. **Fotos:** Galeria interativa com visualização ampliada (Lightbox) da Neo Química Arena, Fiel Torcida, Fazendinha e Pacaembu.
-7. **Wallpapers:** Opções para Desktop e Smartphone com download direto em alta resolução.
+---
 
-## Créditos e Fontes
+## 🚀 Como Usar
 
-- Escudo e fotografias históricas obtidas via **Wikipédia / Wikimedia Commons**.
-- Ícones por **Font Awesome 6**.
-- Estilização responsiva em modo escuro (Alvinegro) com **Tailwind CSS**.
+### 1. Visualização Local
+1. Extraia os arquivos do arquivo `.zip`.
+2. Abra o arquivo `index.html` diretamente em qualquer navegador web (Google Chrome, Edge, Safari, Firefox) no celular ou computador.
+
+### 2. Hospedagem no GitHub Pages
+1. Crie um repositório no GitHub (ex.: `avaliacao-minha-claro`).
+2. Faça o upload dos arquivos `index.html` e `README.md` na raiz do repositório.
+3. Acesse **Settings > Pages**.
+4. Em **Source**, selecione a branch `main` e a pasta `/ (root)`, e clique em **Save**.
+5. Compartilhe o link gerado diretamente com os clientes via WhatsApp após o atendimento.
+
+---
+
+## 🛠️ Funcionalidades
+
+* **Passo a Passo Visual (1 a 5):** Guia direto desde a abertura do app **Minha Claro** até o registro da nota em **Suporte > Minhas Visitas**.
+* **Simulação Interativa:** Tela ilustrativa do aplicativo com estrelas clicáveis para demonstração visual.
+* **Alternativa sem Aplicativo:** Instrução clara para clientes que preferem avaliar pela **Central de Atendimento Claro**.
+* **Layout Responsivo:** Adapta-se automaticamente a telas de smartphones e desktops.
+
+---
+
+## 👤 Identificação Técnica
+
+* **Técnico:** Fernando Massahiro Sato — Técnico de Telecomunicações
+* **Versão:** v1.0.0 (30/11/2026)

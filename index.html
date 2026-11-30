@@ -1,898 +1,849 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sport Club Corinthians Paulista — O Time do Povo</title>
-    <meta name="description" content="Landing Page oficial dedicada à história, títulos, ídolos, jogos históricos, fotos e wallpapers do Sport Club Corinthians Paulista.">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;600;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Oswald', 'sans-serif'],
-                        serif: ['Cinzel', 'serif'],
-                    },
-                    colors: {
-                        timao: {
-                            black: '#0A0A0A',
-                            dark: '#121212',
-                            card: '#1A1A1A',
-                            border: '#2A2A2A',
-                            red: '#D91E2A',
-                            gold: '#D4AF37',
-                            white: '#F8F9FA'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0A0A0A;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #333;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #D91E2A;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como Avaliar no App Minha Claro - Técnico Fernando Massahiro Sato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --claro-red: #da291c;
+      --claro-dark: #8c0d07;
+      --claro-darker: #5c0603;
+      --claro-gold: #ffd100;
+      --bg-light: #f4f4f6;
+      --card-white: #ffffff;
+      --text-dark: #1d1d1f;
+      --text-muted: #55555a;
+      --green-status: #16a34a;
+    }
 
-        .hero-bg {
-            background-image: linear-gradient(to bottom, rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.96)), 
-                              url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg/1280px-Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .glass-nav {
-            background: rgba(10, 10, 10, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #e5e5ea;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+      line-height: 1.4;
+    }
 
-        .card-hover {
-            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .card-hover:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 30px -10px rgba(217, 30, 42, 0.35);
-            border-color: #D91E2A;
-        }
+    .flyer-container {
+      width: 100%;
+      max-width: 780px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f1f3 100%);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      border: 1px solid #dcdce0;
+    }
 
-        /* Badge Fallback SVG styling */
-        .crest-shadow {
-            filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.25));
-        }
-    </style>
+    /* TOPO / CABEÇALHO */
+    .hero-section {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      padding: 28px 28px 20px;
+      background: radial-gradient(circle at top left, rgba(218, 41, 28, 0.12), transparent 60%), #ffffff;
+      position: relative;
+    }
+
+    .tech-card {
+      background: linear-gradient(145deg, var(--claro-red), var(--claro-darker));
+      border-radius: 18px;
+      padding: 22px 18px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(140, 13, 7, 0.25);
+    }
+
+    .claro-sun {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 1.6rem;
+      letter-spacing: -0.5px;
+    }
+
+    .claro-rays {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid currentColor;
+      position: relative;
+      margin-left: 2px;
+      margin-bottom: 10px;
+    }
+
+    .badge-box {
+      background: #ffffff;
+      color: var(--text-dark);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 210px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      margin-top: 16px;
+    }
+
+    .badge-header {
+      background: var(--claro-red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 6px;
+    }
+
+    .badge-body {
+      padding: 14px 12px;
+    }
+
+    .badge-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #111;
+      margin-bottom: 4px;
+    }
+
+    .badge-role {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .badge-logo {
+      margin-top: 10px;
+      color: var(--claro-red);
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #111;
+      text-transform: uppercase;
+    }
+
+    .hero-title span {
+      display: block;
+      font-size: 2.35rem;
+      color: var(--claro-red);
+      margin: 2px 0;
+    }
+
+    .claro-brand-corner {
+      color: var(--claro-red);
+      font-weight: 900;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .greeting {
+      margin-top: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .tech-highlight-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--claro-red);
+      border-bottom: 2px solid var(--claro-red);
+      padding-bottom: 4px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 0.88rem;
+      color: #333;
+      margin-bottom: 14px;
+    }
+
+    /* CAIXA NOTA 9 A 10 */
+    .rating-banner {
+      background: linear-gradient(135deg, #b8140b 0%, #6e0703 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 20px rgba(184, 20, 11, 0.25);
+    }
+
+    .rating-banner-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .star-outline {
+      font-size: 2.6rem;
+      color: var(--claro-gold);
+      line-height: 1;
+    }
+
+    .rating-divider {
+      width: 2px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .rating-text small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .rating-text strong {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--claro-gold);
+      line-height: 1.05;
+    }
+
+    .rating-banner p {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* FAIXA DIVISÓRIA */
+    .section-ribbon {
+      background: linear-gradient(90deg, var(--claro-darker), var(--claro-dark));
+      color: #fff;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .section-ribbon span {
+      color: var(--claro-gold);
+    }
+
+    /* CONTEÚDO PRINCIPAL (PASSO A PASSO + MOCKUP + CENTRAL) */
+    .steps-wrapper {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 0.95fr;
+      gap: 16px;
+      padding: 22px 20px;
+      align-items: stretch;
+    }
+
+    /* COLUNA 1: PASSOS */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      border-left: 4px solid var(--claro-red);
+      transition: transform 0.2s ease;
+    }
+
+    .step-item:hover {
+      transform: translateX(3px);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--claro-red);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      color: #222;
+      font-weight: 500;
+    }
+
+    .step-desc strong {
+      color: var(--claro-red);
+      font-weight: 800;
+      display: block;
+    }
+
+    /* COLUNA 2: CELULAR MOCKUP */
+    .phone-mockup {
+      background: #141416;
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .app-header {
+      font-weight: 900;
+      font-size: 1rem;
+      color: #111;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .app-header span {
+      color: var(--claro-red);
+    }
+
+    .app-menu-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-top: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .app-menu-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-menu-sub {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .visit-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-top: 8px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.68rem;
+    }
+
+    .visit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .status-done {
+      color: var(--green-status);
+      font-weight: 800;
+    }
+
+    .rate-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1.5px solid rgba(218, 41, 28, 0.35);
+      text-align: center;
+    }
+
+    .rate-box-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #111;
+      text-align: left;
+    }
+
+    .rate-box-sub {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      text-align: left;
+      margin: 2px 0 8px;
+    }
+
+    .stars-interactive {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--claro-red);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.2);
+    }
+
+    /* COLUNA 3: NÃO TEM O APLICATIVO */
+    .no-app-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .phone-circle-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--claro-red), var(--claro-dark));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .no-app-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #111;
+      line-height: 1.2;
+    }
+
+    .no-app-title span {
+      color: var(--claro-red);
+      display: block;
+    }
+
+    .no-app-line {
+      width: 40px;
+      height: 2px;
+      background: var(--claro-red);
+      margin: 10px auto;
+    }
+
+    .no-app-text {
+      font-size: 0.78rem;
+      color: #333;
+      line-height: 1.45;
+    }
+
+    .no-app-text strong {
+      color: var(--claro-red);
+      font-weight: 800;
+    }
+
+    .support-badge-icon {
+      margin-top: 12px;
+      color: var(--claro-red);
+      font-size: 1.8rem;
+    }
+
+    /* FAIXA DE AGRADECIMENTO */
+    .thanks-banner {
+      margin: 0 20px 18px;
+      background: linear-gradient(90deg, #6e0703, #b8140b, #6e0703);
+      border-radius: 14px;
+      padding: 14px 20px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .thanks-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .heart-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .thanks-left strong {
+      display: block;
+      color: var(--claro-gold);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .thanks-left span {
+      font-size: 0.8rem;
+    }
+
+    .thanks-right {
+      border-left: 1.5px solid rgba(255, 255, 255, 0.4);
+      padding-left: 14px;
+    }
+
+    .thanks-right strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .thanks-right span {
+      font-size: 0.75rem;
+      color: var(--claro-gold);
+      font-weight: 600;
+    }
+
+    /* RODAPÉ FLUXO RÁPIDO */
+    .bottom-flow {
+      background: #141416;
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      gap: 5px;
+    }
+
+    .flow-app-icon {
+      background: var(--claro-red);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 8px 6px;
+      border-radius: 8px;
+    }
+
+    .flow-arrow {
+      color: #9ca3af;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .version-footer {
+      background: #0d0d0f;
+      color: #8e8e93;
+      text-align: center;
+      font-size: 0.68rem;
+      padding: 8px 12px;
+      border-top: 1px solid #222;
+    }
+
+    @media (max-width: 720px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+      }
+      .steps-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .thanks-right {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        padding-top: 8px;
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-<body class="bg-timao-black text-timao-white antialiased selection:bg-timao-red selection:text-white">
+<body>
 
-    <!-- NAVBAR -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-timao-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
-                <a href="#inicio" class="flex items-center gap-3 group">
-                    <img src="https://upload.wikimedia.org/wikipedia/pt/b/b4/Corinthians_simbolo.png" 
-                         onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/5/5a/Sport_Club_Corinthians_Paulista_crest.svg';"
-                         alt="Escudo Sport Club Corinthians Paulista" 
-                         class="w-11 h-11 object-contain transition-transform duration-300 group-hover:scale-110">
-                    <div>
-                        <span class="font-display font-bold text-xl tracking-wider uppercase block leading-none">Corinthians</span>
-                        <span class="text-[11px] text-gray-400 tracking-widest uppercase">Desde 1910 • Time do Povo</span>
-                    </div>
-                </a>
+  <main class="flyer-container">
+    <!-- TOPO -->
+    <section class="hero-section">
+      <!-- CRACHÁ TÉCNICO -->
+      <div class="tech-card">
+        <div class="claro-sun">Claro<span class="claro-rays"></span></div>
 
-                <!-- Desktop Menu -->
-                <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold tracking-wide uppercase">
-                    <a href="#historia" class="text-gray-300 hover:text-timao-red transition-colors">História</a>
-                    <a href="#titulos" class="text-gray-300 hover:text-timao-red transition-colors">Títulos</a>
-                    <a href="#idolos" class="text-gray-300 hover:text-timao-red transition-colors">Ídolos</a>
-                    <a href="#jogos" class="text-gray-300 hover:text-timao-red transition-colors">Jogos Históricos</a>
-                    <a href="#fotos" class="text-gray-300 hover:text-timao-red transition-colors">Fotos</a>
-                    <a href="#wallpapers" class="text-gray-300 hover:text-timao-red transition-colors">Wallpapers</a>
-                </nav>
+        <div class="badge-box">
+          <div class="badge-header">TÉCNICO</div>
+          <div class="badge-body">
+            <div class="badge-name">Fernando Massahiro Sato</div>
+            <div class="badge-role">Técnico de Telecomunicações</div>
+            <div class="badge-logo">Claro</div>
+          </div>
+        </div>
+      </div>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" aria-label="Abrir Menu" class="text-gray-200 hover:text-timao-red p-2 focus:outline-none">
-                        <i class="fa-solid fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
+      <!-- CHAMADA PRINCIPAL -->
+      <div class="hero-content">
+        <div class="hero-top-row">
+          <h1 class="hero-title">
+            Sua avaliação
+            <span>É MUITO</span>
+            Importante!
+          </h1>
+          <div class="claro-brand-corner">Claro</div>
         </div>
 
-        <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-timao-dark border-b border-timao-border px-4 pt-2 pb-6 space-y-2 uppercase text-sm font-bold">
-            <a href="#historia" class="block py-2.5 px-3 rounded hover:bg-timao-card hover:text-timao-red">História</a>
-            <a href="#titulos" class="block py-2.5 px-3 rounded hover:bg-timao-card hover:text-timao-red">Títulos</a>
-            <a href="#idolos" class="block py-2.5 px-3 rounded hover:bg-timao-card hover:text-timao-red">Ídolos</a>
-            <a href="#jogos" class="block py-2.5 px-3 rounded hover:bg-timao-card hover:text-timao-red">Jogos Históricos</a>
-            <a href="#fotos" class="block py-2.5 px-3 rounded hover:bg-timao-card hover:text-timao-red">Fotos</a>
-            <a href="#wallpapers" class="block py-2.5 px-3 rounded hover:bg-timao-card hover:text-timao-red">Wallpapers</a>
+        <p class="greeting">Olá! Sou o técnico</p>
+        <div class="tech-highlight-name">Fernando Massahiro Sato.</div>
+
+        <p class="hero-desc">
+          Se você ficou satisfeito com meu atendimento, peço alguns segundos da sua atenção para realizar uma avaliação.
+        </p>
+
+        <div class="rating-banner">
+          <div class="rating-banner-top">
+            <div class="star-outline">☆</div>
+            <div class="rating-divider"></div>
+            <div class="rating-text">
+              <small>DÊ UMA NOTA</small>
+              <strong>DE 9 A 10</strong>
+            </div>
+          </div>
+          <p>
+            Sua avaliação ajuda a reconhecer a qualidade do atendimento prestado e contribui para a melhoria contínua dos serviços.
+          </p>
         </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section id="inicio" class="hero-bg min-h-screen flex items-center justify-center pt-20 px-4 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto text-center z-10 py-16">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-timao-card/90 border border-timao-border text-xs font-bold uppercase tracking-widest text-timao-gold mb-6">
-                <i class="fa-solid fa-star"></i> Bimundial FIFA • 1910 — 2026
-            </div>
-            
-            <div class="flex justify-center mb-6">
-                <img src="https://upload.wikimedia.org/wikipedia/pt/b/b4/Corinthians_simbolo.png" 
-                     onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/5/5a/Sport_Club_Corinthians_Paulista_crest.svg';"
-                     alt="Escudo Oficial Corinthians" 
-                     class="w-32 h-32 md:w-40 md:h-40 object-contain crest-shadow">
-            </div>
-
-            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tight mb-4 leading-tight">
-                Sport Club <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500">Corinthians</span> Paulista
-            </h1>
-            <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-light">
-                "O Corinthians não é apenas um time e uma torcida. É um estado de espírito." — Mais de um século de raça, democracia, glórias e paixão incondicional da Fiel.
-            </p>
-
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <a href="#historia" class="px-8 py-4 bg-timao-red hover:bg-red-700 text-white font-bold uppercase tracking-wider rounded-lg transition-all shadow-lg shadow-red-900/30 flex items-center gap-2">
-                    <i class="fa-solid fa-book-open"></i> Explorar História
-                </a>
-                <a href="#titulos" class="px-8 py-4 bg-timao-card hover:bg-neutral-800 border border-timao-border text-white font-bold uppercase tracking-wider rounded-lg transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-trophy text-timao-gold"></i> Sala de Troféus
-                </a>
-            </div>
-
-            <!-- Quick Stats -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 pt-10 border-t border-white/10">
-                <div>
-                    <span class="font-display text-3xl md:text-4xl font-bold text-white block">2x</span>
-                    <span class="text-xs uppercase tracking-widest text-gray-400">Mundial da FIFA</span>
-                </div>
-                <div>
-                    <span class="font-display text-3xl md:text-4xl font-bold text-timao-gold block">1x</span>
-                    <span class="text-xs uppercase tracking-widest text-gray-400">Libertadores Invicto</span>
-                </div>
-                <div>
-                    <span class="font-display text-3xl md:text-4xl font-bold text-white block">7x</span>
-                    <span class="text-xs uppercase tracking-widest text-gray-400">Campeão Brasileiro</span>
-                </div>
-                <div>
-                    <span class="font-display text-3xl md:text-4xl font-bold text-timao-red block">30+</span>
-                    <span class="text-xs uppercase tracking-widest text-gray-400">Títulos Paulistas</span>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- SEÇÃO: HISTÓRIA -->
-    <section id="historia" class="py-24 px-4 bg-timao-dark border-t border-timao-border">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-timao-red font-bold uppercase tracking-widest text-xs"><i class="fa-solid fa-landmark mr-1"></i> Desde 1º de Setembro de 1910</span>
-                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase mt-2">Nossa História</h2>
-                <div class="w-20 h-1 bg-timao-red mx-auto mt-4"></div>
-            </div>
-
-            <div class="grid lg:grid-cols-2 gap-12 items-center mb-20">
-                <div class="space-y-6 text-gray-300 leading-relaxed">
-                    <h3 class="font-display text-2xl md:text-3xl font-bold text-white uppercase">
-                        À Luz de um Lampião no Bom Retiro
-                    </h3>
-                    <p>
-                        Em <strong class="text-white">1º de setembro de 1910</strong>, um grupo de cinco operários (Joaquim Ambrósio, Antônio Pereira, Rafael Perrone, Anselmo Correia e Carlos Silva) reuniu-se sob a luz de um lampião na esquina das ruas José Paulino e Cônego Martins, no bairro do <strong class="text-white">Bom Retiro</strong>, em São Paulo. Inspirados pela excursão do clube inglês <em>Corinthian-Casuals Football Club</em> ao Brasil, fundaram o <strong class="text-white">Sport Club Corinthians Paulista</strong> — o primeiro clube verdadeiramente aberto às camadas populares.
-                    </p>
-                    <p>
-                        Em <strong class="text-white">1914</strong>, apenas quatro anos após sua fundação, o Timão conquistou seu primeiro título oficial: o Campeonato Paulista, de forma invicta. Ao longo das décadas, o clube construiu a emblemática <strong class="text-white">Fazendinha (Estádio Alfredo Schürig)</strong> no Parque São Jorge e protagonizou movimentos históricos dentro e fora das quatro linhas.
-                    </p>
-                    <p>
-                        Nos anos 1980, liderado por Sócrates, Wladimir, Casagrande e Zenon, nasceu a <strong class="text-timao-red">Democracia Corinthiana</strong>, movimento político e esportivo que revolucionou o futebol brasileiro ao instituir o voto igualitário para todas as decisões do departamento de futebol em plena ditadura militar.
-                    </p>
-                </div>
-
-                <div class="relative rounded-2xl overflow-hidden border border-timao-border shadow-2xl group">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Corinthians_1910.jpg/800px-Corinthians_1910.jpg" 
-                         onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg/800px-Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg';"
-                         alt="Time histórico do Sport Club Corinthians Paulista" 
-                         class="w-full h-[420px] object-cover transition-transform duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex items-end p-6">
-                        <div>
-                            <span class="px-3 py-1 bg-timao-red text-white text-xs font-bold uppercase rounded">Registro Histórico</span>
-                            <p class="text-white font-semibold mt-2">As origens operárias que deram origem ao "Time do Povo".</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Timeline Cards -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-timao-card p-6 rounded-xl border border-timao-border card-hover">
-                    <div class="text-timao-red font-display text-3xl font-bold mb-2">1910 - 1954</div>
-                    <h4 class="font-bold text-lg text-white mb-2">Fundação e IV Centenário</h4>
-                    <p class="text-sm text-gray-400">Do campo do Lenheiro ao título histórico do IV Centenário de São Paulo, consolidando a hegemonia estadual com Baltazar, Luizinho e Cláudio.</p>
-                </div>
-                <div class="bg-timao-card p-6 rounded-xl border border-timao-border card-hover">
-                    <div class="text-timao-red font-display text-3xl font-bold mb-2">1976 - 1977</div>
-                    <h4 class="font-bold text-lg text-white mb-2">Invasão e Fim do Jejum</h4>
-                    <p class="text-sm text-gray-400">70 mil corinthianos invadem o Maracanã em 1976. Em 13 de outubro de 1977, o gol histórico de Basílio encerra 22 anos sem títulos.</p>
-                </div>
-                <div class="bg-timao-card p-6 rounded-xl border border-timao-border card-hover">
-                    <div class="text-timao-red font-display text-3xl font-bold mb-2">1982 - 1984</div>
-                    <h4 class="font-bold text-lg text-white mb-2">Democracia Corinthiana</h4>
-                    <p class="text-sm text-gray-400">Bicampeonato Paulista (82/83) aliado à maior revolução cultural do futebol mundial: "Ganhar ou perder, mas sempre com democracia".</p>
-                </div>
-                <div class="bg-timao-card p-6 rounded-xl border border-timao-border card-hover">
-                    <div class="text-timao-red font-display text-3xl font-bold mb-2">2000 - Hoje</div>
-                    <h4 class="font-bold text-lg text-white mb-2">O Mundo é Preto e Branco</h4>
-                    <p class="text-sm text-gray-400">Primeiro Campeão Mundial FIFA (2000), Libertadores Invicta e Bi Mundial no Japão (2012), e a inauguração da Neo Química Arena.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: TÍTULOS -->
-    <section id="titulos" class="py-24 px-4 bg-timao-black border-t border-timao-border">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-timao-gold font-bold uppercase tracking-widest text-xs"><i class="fa-solid fa-trophy mr-1"></i> Galeria de Glórias</span>
-                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase mt-2">Principais Títulos</h2>
-                <div class="w-20 h-1 bg-timao-gold mx-auto mt-4"></div>
-            </div>
-
-            <!-- Highlight Banner with Photo -->
-            <div class="bg-timao-card rounded-2xl border border-timao-border overflow-hidden mb-12 grid md:grid-cols-12">
-                <div class="md:col-span-5 relative min-h-[260px]">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Corinthians_Campe%C3%A3o_Mundial_2012.jpg/800px-Corinthians_Campe%C3%A3o_Mundial_2012.jpg" 
-                         onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Festa_da_torcida_do_Corinthians_na_Avenida_Paulista.jpg/800px-Festa_da_torcida_do_Corinthians_na_Avenida_Paulista.jpg';"
-                         alt="Conquista Mundial do Corinthians" 
-                         class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-r from-transparent to-timao-card hidden md:block"></div>
-                </div>
-                <div class="md:col-span-7 p-8 md:p-10 flex flex-col justify-center">
-                    <div class="flex items-center gap-2 text-timao-gold text-xs font-bold uppercase tracking-widest mb-2">
-                        <i class="fa-solid fa-globe"></i> Hegemonia Internacional
-                    </div>
-                    <h3 class="font-display text-3xl font-bold uppercase text-white mb-3">Bicampeão Mundial de Clubes da FIFA</h3>
-                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
-                        O Corinthians ostenta o orgulho de ser o único clube fora da Europa a conquistar duas edições do Mundial de Clubes organizado pela FIFA: em <strong class="text-white">2000</strong>, no Maracanã, diante do Vasco da Gama, e em <strong class="text-white">2012</strong>, em Yokohama (Japão), vencendo o Chelsea por 1 a 0 após conquistar a Copa Libertadores de forma invicta.
-                    </p>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-3 py-1.5 bg-black/60 border border-timao-gold/40 rounded text-xs font-bold text-timao-gold">Mundial FIFA 2000</span>
-                        <span class="px-3 py-1.5 bg-black/60 border border-timao-gold/40 rounded text-xs font-bold text-timao-gold">Libertadores 2012 (Invicto)</span>
-                        <span class="px-3 py-1.5 bg-black/60 border border-timao-gold/40 rounded text-xs font-bold text-timao-gold">Mundial FIFA 2012</span>
-                        <span class="px-3 py-1.5 bg-black/60 border border-timao-gold/40 rounded text-xs font-bold text-timao-gold">Recopa Sul-Americana 2013</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Trophies Grid -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Mundial -->
-                <div class="bg-timao-card p-7 rounded-xl border border-timao-border card-hover">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-timao-gold/15 flex items-center justify-center text-timao-gold text-2xl">
-                            <i class="fa-solid fa-earth-americas"></i>
-                        </div>
-                        <span class="font-display text-4xl font-bold text-timao-gold">2</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold uppercase text-white">Mundial de Clubes FIFA</h3>
-                    <p class="text-gray-400 text-sm mt-2">2000 e 2012</p>
-                </div>
-
-                <!-- Libertadores -->
-                <div class="bg-timao-card p-7 rounded-xl border border-timao-border card-hover">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-timao-gold/15 flex items-center justify-center text-timao-gold text-2xl">
-                            <i class="fa-solid fa-trophy"></i>
-                        </div>
-                        <span class="font-display text-4xl font-bold text-timao-gold">1</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold uppercase text-white">CONMEBOL Libertadores</h3>
-                    <p class="text-gray-400 text-sm mt-2">2012 (Campeão Invicto)</p>
-                </div>
-
-                <!-- Recopa -->
-                <div class="bg-timao-card p-7 rounded-xl border border-timao-border card-hover">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center text-white text-2xl">
-                            <i class="fa-solid fa-award"></i>
-                        </div>
-                        <span class="font-display text-4xl font-bold text-white">1</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold uppercase text-white">Recopa Sul-Americana</h3>
-                    <p class="text-gray-400 text-sm mt-2">2013</p>
-                </div>
-
-                <!-- Brasileirão -->
-                <div class="bg-timao-card p-7 rounded-xl border border-timao-border card-hover">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-timao-red/15 flex items-center justify-center text-timao-red text-2xl">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <span class="font-display text-4xl font-bold text-timao-red">7</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold uppercase text-white">Campeonato Brasileiro</h3>
-                    <p class="text-gray-400 text-sm mt-2">1990, 1998, 1999, 2005, 2011, 2015 e 2017</p>
-                </div>
-
-                <!-- Copa do Brasil + Supercopa -->
-                <div class="bg-timao-card p-7 rounded-xl border border-timao-border card-hover">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center text-white text-2xl">
-                            <i class="fa-solid fa-medal"></i>
-                        </div>
-                        <span class="font-display text-4xl font-bold text-white">4</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold uppercase text-white">Copa do Brasil & Supercopa</h3>
-                    <p class="text-gray-400 text-sm mt-2">Copa do Brasil: 1995, 2002, 2009 • Supercopa: 1991</p>
-                </div>
-
-                <!-- Paulistão + Rio-SP -->
-                <div class="bg-timao-card p-7 rounded-xl border border-timao-border card-hover">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-timao-red/15 flex items-center justify-center text-timao-red text-2xl">
-                            <i class="fa-solid fa-crown"></i>
-                        </div>
-                        <span class="font-display text-4xl font-bold text-timao-red">35</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold uppercase text-white">Paulistão & Torneio Rio-SP</h3>
-                    <p class="text-gray-400 text-sm mt-2">30 Campeonatos Paulistas + 5 Torneios Rio-São Paulo</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: ÍDOLOS -->
-    <section id="idolos" class="py-24 px-4 bg-timao-dark border-t border-timao-border">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-timao-red font-bold uppercase tracking-widest text-xs"><i class="fa-solid fa-users mr-1"></i> Imortais do Parque São Jorge</span>
-                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase mt-2">Ídolos Eternos</h2>
-                <div class="w-20 h-1 bg-timao-red mx-auto mt-4"></div>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Sócrates -->
-                <div class="bg-timao-card rounded-2xl overflow-hidden border border-timao-border card-hover flex flex-col">
-                    <div class="h-64 overflow-hidden relative bg-neutral-900">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/S%C3%B3crates_1982.jpg/640px-S%C3%B3crates_1982.jpg" 
-                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/S%C3%B3crates_%28footballer%29.jpg/640px-S%C3%B3crates_%28footballer%29.jpg';"
-                             alt="Doutor Sócrates" 
-                             class="w-full h-full object-cover object-top">
-                        <span class="absolute top-3 right-3 px-3 py-1 bg-black/80 text-timao-gold text-xs font-bold uppercase rounded-full border border-timao-gold/30">Camisa 8</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display text-2xl font-bold uppercase text-white">Sócrates</h3>
-                            <p class="text-timao-red text-xs font-bold uppercase tracking-wider mb-3">O Doutor • 1978 – 1984</p>
-                            <p class="text-gray-400 text-sm leading-relaxed">
-                                Símbolo maior da Democracia Corinthiana. Gênio dos passes de calcanhar, disputou 298 jogos e marcou 172 gols pelo Timão, conquistando três títulos paulistas.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-timao-border flex justify-between text-xs text-gray-400">
-                            <span><i class="fa-solid fa-futbol text-white mr-1"></i> 172 Gols</span>
-                            <span><i class="fa-solid fa-shirt text-white mr-1"></i> 298 Jogos</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cássio -->
-                <div class="bg-timao-card rounded-2xl overflow-hidden border border-timao-border card-hover flex flex-col">
-                    <div class="h-64 overflow-hidden relative bg-neutral-900">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/C%C3%A1ssio_Ramos_2018.jpg/640px-C%C3%A1ssio_Ramos_2018.jpg" 
-                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg/640px-Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg';"
-                             alt="Goleiro Cássio Ramos" 
-                             class="w-full h-full object-cover object-top">
-                        <span class="absolute top-3 right-3 px-3 py-1 bg-black/80 text-timao-gold text-xs font-bold uppercase rounded-full border border-timao-gold/30">Camisa 12</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display text-2xl font-bold uppercase text-white">Cássio</h3>
-                            <p class="text-timao-red text-xs font-bold uppercase tracking-wider mb-3">O Gigante • 2012 – 2024</p>
-                            <p class="text-gray-400 text-sm leading-relaxed">
-                                Maior campeão da história do Corinthians (9 títulos), eleito melhor jogador da final do Mundial de 2012 após defesas milagrosas contra o Chelsea.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-timao-border flex justify-between text-xs text-gray-400">
-                            <span><i class="fa-solid fa-trophy text-timao-gold mr-1"></i> 9 Títulos</span>
-                            <span><i class="fa-solid fa-shirt text-white mr-1"></i> 712 Jogos</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Marcelinho Carioca -->
-                <div class="bg-timao-card rounded-2xl overflow-hidden border border-timao-border card-hover flex flex-col">
-                    <div class="h-64 overflow-hidden relative bg-neutral-900">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Marcelinho_Carioca_%28cropped%29.jpg/640px-Marcelinho_Carioca_%28cropped%29.jpg" 
-                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Festa_da_torcida_do_Corinthians_na_Avenida_Paulista.jpg/640px-Festa_da_torcida_do_Corinthians_na_Avenida_Paulista.jpg';"
-                             alt="Marcelinho Carioca" 
-                             class="w-full h-full object-cover object-top">
-                        <span class="absolute top-3 right-3 px-3 py-1 bg-black/80 text-timao-gold text-xs font-bold uppercase rounded-full border border-timao-gold/30">Camisa 7</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display text-2xl font-bold uppercase text-white">Marcelinho Carioca</h3>
-                            <p class="text-timao-red text-xs font-bold uppercase tracking-wider mb-3">Pé de Anjo • 1994 – 2001 / 2006</p>
-                            <p class="text-gray-400 text-sm leading-relaxed">
-                                Mestre das bolas paradas e protagonista da era dourada da virada do século, conquistando Mundial (2000), Brasileiros (98/99) e Copa do Brasil (95).
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-timao-border flex justify-between text-xs text-gray-400">
-                            <span><i class="fa-solid fa-futbol text-white mr-1"></i> 206 Gols</span>
-                            <span><i class="fa-solid fa-shirt text-white mr-1"></i> 433 Jogos</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Rivellino -->
-                <div class="bg-timao-card rounded-2xl overflow-hidden border border-timao-border card-hover flex flex-col">
-                    <div class="h-64 overflow-hidden relative bg-neutral-900">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Roberto_Rivellino_1970.jpg/640px-Roberto_Rivellino_1970.jpg" 
-                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Corinthians_1910.jpg/640px-Corinthians_1910.jpg';"
-                             alt="Roberto Rivellino" 
-                             class="w-full h-full object-cover object-top">
-                        <span class="absolute top-3 right-3 px-3 py-1 bg-black/80 text-timao-gold text-xs font-bold uppercase rounded-full border border-timao-gold/30">Camisa 10</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display text-2xl font-bold uppercase text-white">Roberto Rivellino</h3>
-                            <p class="text-timao-red text-xs font-bold uppercase tracking-wider mb-3">Reizinho do Parque • 1965 – 1974</p>
-                            <p class="text-gray-400 text-sm leading-relaxed">
-                                Dono de uma canhota atômica e inventor do drible "elástico". Revelado no Terrão, encantou o mundo e representou o Corinthians no Tri da Seleção em 1970.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-timao-border flex justify-between text-xs text-gray-400">
-                            <span><i class="fa-solid fa-futbol text-white mr-1"></i> 144 Gols</span>
-                            <span><i class="fa-solid fa-shirt text-white mr-1"></i> 474 Jogos</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Neto -->
-                <div class="bg-timao-card rounded-2xl overflow-hidden border border-timao-border card-hover flex flex-col">
-                    <div class="h-64 overflow-hidden relative bg-neutral-900">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Craque_Neto.jpg/640px-Craque_Neto.jpg" 
-                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg/640px-Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg';"
-                             alt="Craque Neto" 
-                             class="w-full h-full object-cover object-top">
-                        <span class="absolute top-3 right-3 px-3 py-1 bg-black/80 text-timao-gold text-xs font-bold uppercase rounded-full border border-timao-gold/30">Camisa 10</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display text-2xl font-bold uppercase text-white">Neto</h3>
-                            <p class="text-timao-red text-xs font-bold uppercase tracking-wider mb-3">Xodó da Fiel • 1989 – 1993 / 1996 – 1997</p>
-                            <p class="text-gray-400 text-sm leading-relaxed">
-                                Maestro absoluto do inédito Campeonato Brasileiro de 1990. Com faltas cirúrgicas e liderança inflamada, carregou o Timão à glória nacional.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-timao-border flex justify-between text-xs text-gray-400">
-                            <span><i class="fa-solid fa-futbol text-white mr-1"></i> 80 Gols</span>
-                            <span><i class="fa-solid fa-shirt text-white mr-1"></i> 228 Jogos</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Ronaldo Fenômeno -->
-                <div class="bg-timao-card rounded-2xl overflow-hidden border border-timao-border card-hover flex flex-col">
-                    <div class="h-64 overflow-hidden relative bg-neutral-900">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Ronaldo_Naz%C3%A1rio_2009.jpg/640px-Ronaldo_Naz%C3%A1rio_2009.jpg" 
-                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Corinthians_Campe%C3%A3o_Mundial_2012.jpg/640px-Corinthians_Campe%C3%A3o_Mundial_2012.jpg';"
-                             alt="Ronaldo Fenômeno no Corinthians" 
-                             class="w-full h-full object-cover object-top">
-                        <span class="absolute top-3 right-3 px-3 py-1 bg-black/80 text-timao-gold text-xs font-bold uppercase rounded-full border border-timao-gold/30">Camisa 9</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display text-2xl font-bold uppercase text-white">Ronaldo Fenômeno</h3>
-                            <p class="text-timao-red text-xs font-bold uppercase tracking-wider mb-3">O Fenômeno • 2009 – 2011</p>
-                            <p class="text-gray-400 text-sm leading-relaxed">
-                                Protagonizou uma das maiores contratações do futebol brasileiro. Venceu o Paulistão Invicto e a Copa do Brasil de 2009 com golaços antológicos.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-timao-border flex justify-between text-xs text-gray-400">
-                            <span><i class="fa-solid fa-futbol text-white mr-1"></i> 35 Gols</span>
-                            <span><i class="fa-solid fa-shirt text-white mr-1"></i> 69 Jogos</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: JOGOS HISTÓRICOS -->
-    <section id="jogos" class="py-24 px-4 bg-timao-black border-t border-timao-border">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-timao-red font-bold uppercase tracking-widest text-xs"><i class="fa-solid fa-fire mr-1"></i> Partidas Inesquecíveis</span>
-                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase mt-2">Jogos Históricos</h2>
-                <div class="w-20 h-1 bg-timao-red mx-auto mt-4"></div>
-            </div>
-
-            <div class="space-y-8">
-                <!-- Match 1 -->
-                <div class="bg-timao-card rounded-2xl border border-timao-border overflow-hidden grid md:grid-cols-12 card-hover">
-                    <div class="md:col-span-4 relative min-h-[220px]">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Corinthians_Campe%C3%A3o_Mundial_2012.jpg/800px-Corinthians_Campe%C3%A3o_Mundial_2012.jpg" 
-                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg/800px-Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg';"
-                             alt="Corinthians 1 x 0 Chelsea Mundial 2012" 
-                             class="w-full h-full object-cover">
-                    </div>
-                    <div class="md:col-span-8 p-6 md:p-8 flex flex-col justify-center">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 bg-timao-gold/20 text-timao-gold text-xs font-bold uppercase rounded">Final Mundial de Clubes FIFA • 16/12/2012</span>
-                            <span class="text-xs text-gray-400"><i class="fa-solid fa-location-dot mr-1"></i> Estádio Internacional de Yokohama, Japão</span>
-                        </div>
-                        <div class="flex items-center gap-4 my-2">
-                            <span class="font-display text-2xl md:text-3xl font-bold text-white">CORINTHIANS</span>
-                            <span class="px-4 py-1 bg-timao-red text-white font-display text-2xl font-bold rounded">1 x 0</span>
-                            <span class="font-display text-2xl md:text-3xl font-bold text-gray-400">CHELSEA</span>
-                        </div>
-                        <p class="text-gray-300 text-sm mt-3 leading-relaxed">
-                            Diante de mais de 30 mil corinthianos que cruzaram o planeta na "Invasão Japonesa", Paolo Guerrero marcou de cabeça aos 23 do segundo tempo e Cássio fechou o gol, garantindo o Bicampeonato Mundial.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Match 2 -->
-                <div class="bg-timao-card rounded-2xl border border-timao-border overflow-hidden grid md:grid-cols-12 card-hover">
-                    <div class="md:col-span-4 relative min-h-[220px]">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg/800px-Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg" 
-                             alt="Corinthians 2 x 0 Boca Juniors Libertadores 2012" 
-                             class="w-full h-full object-cover">
-                    </div>
-                    <div class="md:col-span-8 p-6 md:p-8 flex flex-col justify-center">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 bg-timao-gold/20 text-timao-gold text-xs font-bold uppercase rounded">Final Copa Libertadores • 04/07/2012</span>
-                            <span class="text-xs text-gray-400"><i class="fa-solid fa-location-dot mr-1"></i> Estádio do Pacaembu, São Paulo</span>
-                        </div>
-                        <div class="flex items-center gap-4 my-2">
-                            <span class="font-display text-2xl md:text-3xl font-bold text-white">CORINTHIANS</span>
-                            <span class="px-4 py-1 bg-timao-red text-white font-display text-2xl font-bold rounded">2 x 0</span>
-                            <span class="font-display text-2xl md:text-3xl font-bold text-gray-400">BOCA JUNIORS</span>
-                        </div>
-                        <p class="text-gray-300 text-sm mt-3 leading-relaxed">
-                            Noite mágica no Pacaembu! Com dois gols de Emerson Sheik, o Timão derrotou o hexacampeão Boca Juniors e conquistou a América pela primeira vez de forma invicta (8 vitórias e 6 empates).
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Match 3 -->
-                <div class="bg-timao-card rounded-2xl border border-timao-border overflow-hidden grid md:grid-cols-12 card-hover">
-                    <div class="md:col-span-4 relative min-h-[220px]">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Corinthians_1910.jpg/800px-Corinthians_1910.jpg" 
-                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Festa_da_torcida_do_Corinthians_na_Avenida_Paulista.jpg/800px-Festa_da_torcida_do_Corinthians_na_Avenida_Paulista.jpg';"
-                             alt="Corinthians 1 x 0 Ponte Preta 1977" 
-                             class="w-full h-full object-cover">
-                    </div>
-                    <div class="md:col-span-8 p-6 md:p-8 flex flex-col justify-center">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 bg-timao-red/20 text-timao-red text-xs font-bold uppercase rounded">Final Campeonato Paulista • 13/10/1977</span>
-                            <span class="text-xs text-gray-400"><i class="fa-solid fa-location-dot mr-1"></i> Estádio do Morumbi, São Paulo</span>
-                        </div>
-                        <div class="flex items-center gap-4 my-2">
-                            <span class="font-display text-2xl md:text-3xl font-bold text-white">CORINTHIANS</span>
-                            <span class="px-4 py-1 bg-timao-red text-white font-display text-2xl font-bold rounded">1 x 0</span>
-                            <span class="font-display text-2xl md:text-3xl font-bold text-gray-400">PONTE PRETA</span>
-                        </div>
-                        <p class="text-gray-300 text-sm mt-3 leading-relaxed">
-                            O grito entalado na garganta por 22 anos, 8 meses e 7 dias explodiu aos 36 minutos do segundo tempo com o gol de Basílio, levando a Fiel ao delírio absoluto.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: FOTOS -->
-    <section id="fotos" class="py-24 px-4 bg-timao-dark border-t border-timao-border">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-timao-red font-bold uppercase tracking-widest text-xs"><i class="fa-solid fa-camera-retro mr-1"></i> Nossa Casa e Nossa Gente</span>
-                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase mt-2">Galeria de Fotos</h2>
-                <div class="w-20 h-1 bg-timao-red mx-auto mt-4"></div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Photo 1 -->
-                <div class="group relative rounded-xl overflow-hidden border border-timao-border h-72 cursor-pointer" onclick="openModal('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg/1280px-Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg', 'Neo Química Arena — A Casa do Povo em Itaquera')">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg/800px-Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg" alt="Neo Química Arena" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-90 flex items-end p-5">
-                        <div>
-                            <h4 class="font-bold text-white">Neo Química Arena</h4>
-                            <p class="text-xs text-gray-300">O caldeirão da Fiel na Zona Leste de São Paulo</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Photo 2 -->
-                <div class="group relative rounded-xl overflow-hidden border border-timao-border h-72 cursor-pointer" onclick="openModal('https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Festa_da_torcida_do_Corinthians_na_Avenida_Paulista.jpg/1280px-Festa_da_torcida_do_Corinthians_na_Avenida_Paulista.jpg', 'A Fiel Torcida — O Maior Patrimônio do Clube')">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Festa_da_torcida_do_Corinthians_na_Avenida_Paulista.jpg/800px-Festa_da_torcida_do_Corinthians_na_Avenida_Paulista.jpg" alt="Festa da Torcida do Corinthians" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-90 flex items-end p-5">
-                        <div>
-                            <h4 class="font-bold text-white">A Fiel Torcida</h4>
-                            <p class="text-xs text-gray-300">Uma nação de mais de 35 milhões de apaixonados</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Photo 3 -->
-                <div class="group relative rounded-xl overflow-hidden border border-timao-border h-72 cursor-pointer" onclick="openModal('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Corinthians_Campe%C3%A3o_Mundial_2012.jpg/1280px-Corinthians_Campe%C3%A3o_Mundial_2012.jpg', 'Campeão Mundial 2012 em Yokohama')">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Corinthians_Campe%C3%A3o_Mundial_2012.jpg/800px-Corinthians_Campe%C3%A3o_Mundial_2012.jpg" alt="Corinthians Campeão Mundial" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-90 flex items-end p-5">
-                        <div>
-                            <h4 class="font-bold text-white">Glória Eterna no Japão</h4>
-                            <p class="text-xs text-gray-300">Conquista do Bicampeonato Mundial da FIFA</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Photo 4 -->
-                <div class="group relative rounded-xl overflow-hidden border border-timao-border h-72 cursor-pointer" onclick="openModal('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Est%C3%A1dio_Alfredo_Sch%C3%BCrig_-_Fazendinha.jpg/1280px-Est%C3%A1dio_Alfredo_Sch%C3%BCrig_-_Fazendinha.jpg', 'Estádio Alfredo Schürig (Fazendinha) — Parque São Jorge')">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Est%C3%A1dio_Alfredo_Sch%C3%BCrig_-_Fazendinha.jpg/800px-Est%C3%A1dio_Alfredo_Sch%C3%BCrig_-_Fazendinha.jpg" 
-                         onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Corinthians_1910.jpg/800px-Corinthians_1910.jpg';"
-                         alt="Fazendinha Parque São Jorge" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-90 flex items-end p-5">
-                        <div>
-                            <h4 class="font-bold text-white">Parque São Jorge (Fazendinha)</h4>
-                            <p class="text-xs text-gray-300">O berço sagrado do Sport Club Corinthians Paulista</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Photo 5 -->
-                <div class="group relative rounded-xl overflow-hidden border border-timao-border h-72 cursor-pointer" onclick="openModal('https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Est%C3%A1dio_do_Pacaembu_-_arquibancada.jpg/1280px-Est%C3%A1dio_do_Pacaembu_-_arquibancada.jpg', 'Estádio do Pacaembu — Palco de Conquistas Históricas')">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Est%C3%A1dio_do_Pacaembu_-_arquibancada.jpg/800px-Est%C3%A1dio_do_Pacaembu_-_arquibancada.jpg" 
-                         onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg/800px-Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg';"
-                         alt="Estádio do Pacaembu" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-90 flex items-end p-5">
-                        <div>
-                            <h4 class="font-bold text-white">Saudoso Pacaembu</h4>
-                            <p class="text-xs text-gray-300">Palco da Libertadores de 2012 e décadas de vitórias</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Photo 6 -->
-                <div class="group relative rounded-xl overflow-hidden border border-timao-border h-72 cursor-pointer" onclick="openModal('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Corinthians_1910.jpg/1280px-Corinthians_1910.jpg', 'Esquadrão Histórico do Timão')">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Corinthians_1910.jpg/800px-Corinthians_1910.jpg" alt="Time Histórico Corinthians" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-90 flex items-end p-5">
-                        <div>
-                            <h4 class="font-bold text-white">Raízes Alvinegras</h4>
-                            <p class="text-xs text-gray-300">Tradição passada de geração em geração</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: WALLPAPER -->
-    <section id="wallpapers" class="py-24 px-4 bg-timao-black border-t border-timao-border">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-timao-gold font-bold uppercase tracking-widest text-xs"><i class="fa-solid fa-mobile-screen-button mr-1"></i> Personalize suas Telas</span>
-                <h2 class="font-display text-4xl md:text-5xl font-bold uppercase mt-2">Wallpapers do Timão</h2>
-                <p class="text-gray-400 text-sm mt-3 max-w-xl mx-auto">Baixe papéis de parede exclusivos em alta definição gerados diretamente para seu Desktop ou Smartphone.</p>
-                <div class="w-20 h-1 bg-timao-gold mx-auto mt-4"></div>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Wallpaper 1: Escudo Clássico Dark -->
-                <div class="bg-timao-card rounded-2xl border border-timao-border overflow-hidden card-hover flex flex-col">
-                    <div class="h-64 relative bg-gradient-to-br from-neutral-900 via-black to-neutral-950 flex flex-col items-center justify-center p-6 border-b border-timao-border">
-                        <img src="https://upload.wikimedia.org/wikipedia/pt/b/b4/Corinthians_simbolo.png" 
-                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/5/5a/Sport_Club_Corinthians_Paulista_crest.svg';"
-                             alt="Wallpaper Escudo Timão" class="w-28 h-28 object-contain mb-3 drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
-                        <span class="font-display text-lg tracking-widest uppercase text-white font-bold">TODO PODEROSO TIMÃO</span>
-                        <span class="text-[10px] tracking-[0.3em] text-timao-red uppercase mt-1">1910 • SÃO PAULO</span>
-                    </div>
-                    <div class="p-6 flex items-center justify-between">
-                        <div>
-                            <h4 class="font-bold text-white">Escudo Alvinegro Dark</h4>
-                            <p class="text-xs text-gray-400">1920x1080 • Full HD Desktop</p>
-                        </div>
-                        <button onclick="downloadWallpaper('escudo-dark')" class="px-4 py-2.5 bg-timao-red hover:bg-red-700 text-white text-xs font-bold uppercase rounded-lg transition flex items-center gap-2">
-                            <i class="fa-solid fa-download"></i> Baixar
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Wallpaper 2: Neo Química Arena -->
-                <div class="bg-timao-card rounded-2xl border border-timao-border overflow-hidden card-hover flex flex-col">
-                    <div class="h-64 relative overflow-hidden border-b border-timao-border">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg/800px-Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg" 
-                             alt="Wallpaper Arena Corinthians" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-4 text-center">
-                            <span class="font-display text-2xl font-bold uppercase text-white drop-shadow">A CASA DO POVO</span>
-                            <span class="text-xs uppercase tracking-widest text-timao-gold font-bold">Itaquera • SP</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex items-center justify-between">
-                        <div>
-                            <h4 class="font-bold text-white">Neo Química Arena</h4>
-                            <p class="text-xs text-gray-400">Alta Resolução • Widescreen</p>
-                        </div>
-                        <a href="https://upload.wikimedia.org/wikipedia/commons/3/3e/Arena_Corinthians_-_2014-06-12_%2814415129045%29.jpg" target="_blank" rel="noopener" class="px-4 py-2.5 bg-timao-red hover:bg-red-700 text-white text-xs font-bold uppercase rounded-lg transition flex items-center gap-2">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir HD
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Wallpaper 3: Mobile Vertical -->
-                <div class="bg-timao-card rounded-2xl border border-timao-border overflow-hidden card-hover flex flex-col">
-                    <div class="h-64 relative bg-[radial-gradient(circle_at_center,_#262626_0%,_#050505_100%)] flex flex-col items-center justify-center p-6 border-b border-timao-border">
-                        <div class="border-2 border-timao-gold/40 px-6 py-4 rounded-xl text-center">
-                            <span class="block text-timao-gold text-xs uppercase tracking-widest font-bold mb-1">Vai, Corinthians!</span>
-                            <span class="font-display text-2xl font-bold text-white uppercase">NUNCA FOI FÁCIL</span>
-                            <span class="block text-[11px] text-gray-400 mt-1">Sempre foi fé e raça</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex items-center justify-between">
-                        <div>
-                            <h4 class="font-bold text-white">Lema da Fiel (Mobile)</h4>
-                            <p class="text-xs text-gray-400">1080x1920 • Smartphone</p>
-                        </div>
-                        <button onclick="downloadWallpaper('mobile-fiel')" class="px-4 py-2.5 bg-timao-red hover:bg-red-700 text-white text-xs font-bold uppercase rounded-lg transition flex items-center gap-2">
-                            <i class="fa-solid fa-download"></i> Baixar
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-timao-dark border-t border-timao-border py-12 px-4">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
-                <img src="https://upload.wikimedia.org/wikipedia/pt/b/b4/Corinthians_simbolo.png" 
-                     onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/5/5a/Sport_Club_Corinthians_Paulista_crest.svg';"
-                     alt="Escudo Corinthians" class="w-10 h-10 object-contain">
-                <div>
-                    <p class="font-display font-bold uppercase text-white">Sport Club Corinthians Paulista</p>
-                    <p class="text-xs text-gray-400">Homenagem ao Time do Povo • Imagens via Wikimedia Commons / Wikipédia</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-4 text-gray-400">
-                <a href="#inicio" class="hover:text-white transition text-sm">Topo <i class="fa-solid fa-arrow-up ml-1"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- LIGHTBOX MODAL FOR PHOTOS -->
-    <div id="photo-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal()">
-        <div class="max-w-4xl w-full bg-timao-card rounded-2xl overflow-hidden border border-timao-border" onclick="event.stopPropagation()">
-            <div class="relative">
-                <img id="modal-img" src="" alt="Foto Ampliada" class="w-full max-h-[75vh] object-contain bg-black">
-                <button onclick="closeModal()" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-black/80 text-white hover:bg-timao-red flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <div class="p-4 text-center">
-                <p id="modal-caption" class="text-white font-semibold"></p>
-            </div>
-        </div>
+    <!-- FAIXA TÍTULO -->
+    <div class="section-ribbon">
+      Como avaliar no aplicativo <span>Minha Claro</span>
     </div>
 
-    <!-- Hidden Canvas for Custom Wallpaper Generation -->
-    <canvas id="wallpaper-canvas" class="hidden"></canvas>
+    <!-- PASSO A PASSO + SIMULAÇÃO DO APP + CENTRAL -->
+    <section class="steps-wrapper">
+      <!-- 5 PASSOS -->
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-desc">
+            Abra o aplicativo
+            <strong>Minha Claro.</strong>
+          </div>
+        </div>
 
-    <script>
-        // Mobile Menu Toggle
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-desc">
+            Acesse a opção
+            <strong>Suporte.</strong>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-desc">
+            Entre em
+            <strong>Minhas Visitas.</strong>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-desc">
+            Selecione o atendimento
+            <strong>realizado.</strong>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-desc">
+            Registre sua
+            <strong>avaliação.</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- TELA DO CELULAR -->
+      <div class="phone-mockup" aria-label="Simulação da tela do aplicativo Minha Claro">
+        <div class="phone-screen">
+          <div>
+            <div class="phone-status">
+              <span>9:41</span>
+              <span>5G • 100%</span>
+            </div>
+            <div class="app-header">Minha <span>Claro</span></div>
+
+            <div class="app-menu-card">
+              <div class="app-menu-title">🎧 Suporte</div>
+              <div class="app-menu-sub">Encontre ajuda e acompanhe seus atendimentos.</div>
+            </div>
+
+            <div class="app-menu-card">
+              <div class="app-menu-title">
+                <span>📅 Minhas Visitas</span>
+                <span>›</span>
+              </div>
+              <div class="app-menu-sub">Acompanhe suas visitas técnicas.</div>
+            </div>
+
+            <div class="visit-box">
+              <strong>Visita realizada</strong>
+              <div>Internet Residencial</div>
+              <div class="visit-row">
+                <span>Atendimento técnico</span>
+                <span class="status-done">Concluída</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rate-box">
+            <div class="rate-box-title">Avaliar atendimento ›</div>
+            <div class="rate-box-sub">Dê sua nota para o atendimento realizado.</div>
+            <div class="stars-interactive" id="starRating">
+              <button class="star-btn" data-val="1" title="Nota 1">★</button>
+              <button class="star-btn" data-val="2" title="Nota 2">★</button>
+              <button class="star-btn" data-val="3" title="Nota 3">★</button>
+              <button class="star-btn" data-val="4" title="Nota 4">★</button>
+              <button class="star-btn" data-val="5" title="Nota 5">☆</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NÃO TEM O APLICATIVO -->
+      <aside class="no-app-card">
+        <div>
+          <div class="phone-circle-icon">📞</div>
+          <div class="no-app-title">
+            NÃO TEM
+            <span>O APLICATIVO?</span>
+          </div>
+          <div class="no-app-line"></div>
+          <p class="no-app-text">
+            Entre em contato com a <strong>Central de Atendimento Claro</strong> e informe que deseja avaliar o <strong>último técnico</strong> que realizou sua instalação ou atendimento.
+          </p>
+        </div>
+        <div class="support-badge-icon">🎧</div>
+      </aside>
+    </section>
+
+    <!-- MENSAGEM DE AGRADECIMENTO -->
+    <section class="thanks-banner">
+      <div class="thanks-left">
+        <div class="heart-circle">♡</div>
+        <div>
+          <strong>OBRIGADO PELA CONFIANÇA!</strong>
+          <span>Sua opinião faz toda a diferença.</span>
+        </div>
+      </div>
+      <div class="thanks-right">
+        <strong>Fernando Massahiro Sato</strong>
+        <span>Técnico de Telecomunicações</span>
+      </div>
+    </section>
+
+    <!-- RODAPÉ RESUMO -->
+    <footer class="bottom-flow">
+      <div class="flow-node">
+        <div class="flow-app-icon">Claro</div>
+        <span>Minha Claro</span>
+      </div>
+      <div class="flow-arrow">➜</div>
+      <div class="flow-node">
+        <div style="font-size: 1.4rem;">🎧</div>
+        <span>Suporte</span>
+      </div>
+      <div class="flow-arrow">➜</div>
+      <div class="flow-node">
+        <div style="font-size: 1.4rem;">📅</div>
+        <span>Minhas Visitas</span>
+      </div>
+      <div class="flow-arrow">➜</div>
+      <div class="flow-node">
+        <div style="font-size: 1.4rem;">✪</div>
+        <span>Avaliar Atendimento</span>
+      </div>
+    </footer>
+    <div class="version-footer">
+      v1.0.0 • Atualizado em 30/11/2026
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.star-btn');
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b, i) => {
+          b.textContent = i <= idx ? '★' : '☆';
         });
-
-        // Close mobile menu on link click
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // Photo Lightbox Modal
-        function openModal(src, caption) {
-            document.getElementById('modal-img').src = src;
-            document.getElementById('modal-caption').textContent = caption;
-            document.getElementById('photo-modal').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('photo-modal').classList.add('hidden');
-        }
-
-        // Dynamic HD Wallpaper Generator & Download
-        function downloadWallpaper(type) {
-            const canvas = document.getElementById('wallpaper-canvas');
-            const ctx = canvas.getContext('2d');
-
-            if (type === 'escudo-dark') {
-                canvas.width = 1920;
-                canvas.height = 1080;
-
-                // Background gradient
-                const grad = ctx.createRadialGradient(960, 540, 100, 960, 540, 1100);
-                grad.addColorStop(0, '#1f1f1f');
-                grad.addColorStop(1, '#050505');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, 1920, 1080);
-
-                // Subtle Stripes
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.02)';
-                for (let x = 0; x < 1920; x += 120) {
-                    ctx.fillRect(x, 0, 60, 1080);
-                }
-
-                // Text
-                ctx.fillStyle = '#FFFFFF';
-                ctx.font = 'bold 76px Oswald, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('SPORT CLUB CORINTHIANS PAULISTA', 960, 520);
-
-                ctx.fillStyle = '#D91E2A';
-                ctx.font = 'bold 34px Inter, sans-serif';
-                ctx.fillText('O TIME DO POVO • DESDE 1910', 960, 585);
-
-                triggerCanvasDownload(canvas, 'wallpaper-corinthians-desktop-hd.png');
-            } else if (type === 'mobile-fiel') {
-                canvas.width = 1080;
-                canvas.height = 1920;
-
-                const grad = ctx.createLinearGradient(0, 0, 0, 1920);
-                grad.addColorStop(0, '#0A0A0A');
-                grad.addColorStop(0.5, '#1A1A1A');
-                grad.addColorStop(1, '#050505');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, 1080, 1920);
-
-                // Gold Border Frame
-                ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
-                ctx.lineWidth = 6;
-                ctx.strokeRect(90, 220, 900, 1480);
-
-                ctx.fillStyle = '#D4AF37';
-                ctx.font = 'bold 32px Inter, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('VAI, CORINTHIANS!', 540, 860);
-
-                ctx.fillStyle = '#FFFFFF';
-                ctx.font = 'bold 84px Oswald, sans-serif';
-                ctx.fillText('NUNCA FOI FÁCIL', 540, 960);
-
-                ctx.fillStyle = '#A3A3A3';
-                ctx.font = '32px Inter, sans-serif';
-                ctx.fillText('Sempre foi fé, raça e tradição • 1910', 540, 1030);
-
-                triggerCanvasDownload(canvas, 'wallpaper-corinthians-mobile-hd.png');
-            }
-        }
-
-        function triggerCanvasDownload(canvas, filename) {
-            const link = document.createElement('a');
-            link.download = filename;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        }
-    </script>
+      });
+    });
+  </script>
 </body>
 </html>
