@@ -25,18 +25,17 @@ Página web informativa e responsiva criada para orientar os clientes sobre como
 
 ---
 
-## 🛠️ Alterações Realizadas (Versão 1.1)
+## 🛠️ Alterações Realizadas (Versão 1.2)
 
-* **Topo reorganizado:** Removido o cartão de crachá inicial; a apresentação do técnico **Fernando Massahiro Sato** aparece primeiro, seguida pelo destaque **"Sua avaliação é muito importante!"** e a nota **de 9 a 10**.
-* **Passo a passo limpo:** Removido o bloco lateral *"Não tem o aplicativo?"*, mantendo apenas o guia de 5 passos e a tela interativa do app **Minha Claro**.
-* **Agradecimento enxuto:** Mantida exclusivamente a faixa **"Obrigado pela confiança! Sua opinião faz toda a diferença."**.
-* **Contato direto via WhatsApp:** Substituído o fluxo inferior por uma seção interativa para enviar mensagem diretamente para o número **(11) 91520-6585**.
-* **Navegação no fim da página:** Adicionados os links **Dicas** e **Links**.
-* **Rodapé estático atualizado:** `Criado por: Fernando Sato - Versão 1.1 - 30/11/2026 02:15`.
+* **Etapas idênticas à foto:** Replicados os números de `1` a `5` com pontos conectores, ícones de celular (`Claro`), fone/suporte, calendário (`Minhas Visitas`), perfil (`Selecione o atendimento realizado.`) e estrela (`Registre sua avaliação.`).
+* **Ícone da Claro no topo superior direito:** Substituída a palavra `Claro` no canto superior direito pelo ícone circular da Claro.
+* **Campo de mensagem do WhatsApp:** Inserido o texto `"clique aqui para enviar mensagem"` dentro da caixa de texto, limpando automaticamente ao clicar/focar para digitar, enviando para o número **(11) 91520-6585**.
+* **Terceira seção visual posicionada:** Adicionado o bloco informativo antes da seção final de **Dicas** e **Links**.
+* **Rodapé estático atualizado:** `Criado por: Fernando Sato - Versão 1.2 - 30/11/2026 02:41`.
 
 ---
 
 ## 👤 Identificação Técnica
 
 * **Criado por:** Fernando Sato
-* **Versão atual:** 1.1 — 30/11/2026 02:15
+* **Versão atual:** 1.2 — 30/11/2026 02:41
