@@ -1,24 +1,24 @@
-# LinkVault — Mural Público de Links
+# Sport Club Corinthians Paulista — Landing Page
 
-Página web de arquivo único (`index.html`) para arquivar e visualizar links de páginas web a partir de qualquer celular, PC ou navegador.
+Landing page responsiva e moderna dedicada ao **Sport Club Corinthians Paulista**, reunindo a trajetória histórica, sala de troféus, ídolos eternos, jogos memoráveis, galeria de fotos e wallpapers para download.
 
----
+## Estrutura do Projeto
 
-## Recursos Incluídos
+- `index.html`: Página principal completa (HTML5, Tailwind CSS via CDN, Font Awesome Icons e JavaScript puro para navegação responsiva, lightbox de fotos e gerador dinâmico de wallpapers em HD).
+- `README.md`: Documentação do projeto.
 
-- **Arquivamento de links:** Salva URL, título, categoria e observação com busca instantânea, filtro por categoria e ordenação.
-- **Botão Carregar (`📂 Carregar`):** Importa arquivos `.json` de links salvos anteriormente e mescla com a lista atual sem duplicar URLs.
-- **Botão Backup (`⬇️ Backup`):** Baixa uma cópia em `.json` de todos os links arquivados.
-- **Rodapé estático:** `Criado por: Fernando Sato - Versão 1.1 - 28/11/2026 23:59`
+## Seções Incluídas
 
----
+1. **Início (Hero):** Escudo oficial, lema do clube e números principais (Mundiais FIFA, Libertadores Invicta, Brasileirões e Paulistões).
+2. **História:** Fundação no Bom Retiro em 1º de setembro de 1910, Democracia Corinthiana e linha do tempo.
+3. **Títulos:** Destaque para o Bicampeonato Mundial da FIFA (2000 e 2012) e contagem completa das conquistas nacionais, internacionais e estaduais.
+4. **Ídolos:** Perfis de Sócrates, Cássio, Marcelinho Carioca, Roberto Rivellino, Neto e Ronaldo Fenômeno.
+5. **Jogos Históricos:** Fichas e relatos das finais contra Chelsea (2012), Boca Juniors (2012) e Ponte Preta (1977).
+6. **Fotos:** Galeria interativa com visualização ampliada (Lightbox) da Neo Química Arena, Fiel Torcida, Fazendinha e Pacaembu.
+7. **Wallpapers:** Opções para Desktop e Smartphone com download direto em alta resolução.
 
-## Como Publicar
+## Créditos e Fontes
 
-1. Extraia o `index.html` e o `README.md` do arquivo `.zip`.
-2. Envie os arquivos para o repositório do GitHub Pages.
-3. Abra a URL publicada em qualquer dispositivo ou navegador.
-
----
-
-Criado por: Fernando Sato - Versão 1.1 - 28/11/2026 23:59
+- Escudo e fotografias históricas obtidas via **Wikipédia / Wikimedia Commons**.
+- Ícones por **Font Awesome 6**.
+- Estilização responsiva em modo escuro (Alvinegro) com **Tailwind CSS**.
