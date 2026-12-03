@@ -1,19 +1,19 @@
-# Guia Passo a Passo — Avaliação no Aplicativo Minha Claro
+# Utilitário Web — Página Única
 
-Página web informativa e responsiva criada para orientar os clientes sobre como avaliar o atendimento técnico realizado no aplicativo **Minha Claro** e oferecer contato direto via WhatsApp.
+Aplicação web em arquivo único (`index.html`) com interface escura (dark mode) pensada para uso rápido no navegador móvel ou desktop, sem dependências externas.
 
-## Conteúdo do Pacote
+## Estrutura do Pacote
 
-* `index.html`: Página web de arquivo único contendo toda a estrutura HTML, estilização CSS responsiva, foto embutida e interatividade JavaScript.
-* `README.md`: Documentação de uso, estrutura e histórico de versões do projeto.
+- `index.html`: Estrutura, estilo e lógica da aplicação em um único arquivo.
+- `README.md`: Documentação do projeto.
 
-## Alterações Realizadas (Versão 1.3)
+## Como Usar
 
-* **Foto no lugar do atendimento técnico Claro:** Substituída a parte do atendimento técnico Claro pela foto enviada.
-* **Topo superior direito somente com ícone:** Removida a palavra no canto superior direito, deixando apenas o ícone.
-* **Link Reconhecimento:** Adicionado o link **Reconhecimento** entre **Dicas** e **Links** na parte final.
+1. Extraia o conteúdo do arquivo `.zip`.
+2. Abra o arquivo `index.html` diretamente no navegador (ou publique em um serviço de hospedagem estática como GitHub Pages).
+3. Utilize os botões **Colar**, **Copiar** e **Limpar** para agilizar o preenchimento e a transferência de texto.
 
-## Identificação Técnica
+## Informações da Versão
 
-* **Criado por:** Fernando Sato
-* **Versão atual:** 1.3 — 30/11/2026 03:01
+- **Versão:** 1.0.0
+- **Data:** 30/11/2026
