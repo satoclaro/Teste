@@ -1,57 +1,53 @@
-# Green Beret Mobile Prototype (HTML5 / Canvas)
+# Sato - Site
 
-Protótipo de jogo de ação 2D *run-and-gun* inspirado no clássico de arcade **Green Beret / Rush'n Attack (1985)**, projetado para rodar e ser editado diretamente no celular (Android/iOS) ou no navegador de desktop.
+Site de página única com as seções **Games, Galeria, Timão, Trabalho, Download, Links, ADM e Contato**.
 
----
+**Versão atual:** 1.0 - 06/12/2026 19:56
 
-## 📁 Estrutura do Projeto
+## Arquivos
 
-- `index.html` — Código completo do jogo (HTML5 Canvas, CSS responsivo e lógica em JavaScript puro, sem dependências externas).
-- `README.md` — Documentação, guia de controles, design do jogo e instruções para edição no celular.
+| Arquivo | Função |
+|---|---|
+| `index.html` | Estrutura e conteúdo das seções (em blocos) |
+| `style.css` | Visual (tema escuro, responsivo) |
+| `script.js` | Carrosséis, links, ADM e contato |
+| `README.md` | Este arquivo |
 
----
+## Como usar
 
-## 📱 Como Rodar e Editar no Celular
+Abra o `index.html` no navegador, ou publique os arquivos no GitHub Pages, Vercel ou Cloudflare Workers.
 
-1. Extraia o arquivo `.zip` em uma pasta do seu aparelho.
-2. Abra o arquivo `index.html` diretamente no navegador (Chrome, Safari, Firefox) — **vire o celular na horizontal (modo paisagem)** para melhor experiência.
-3. Para editar o código no próprio celular, abra `index.html` em um editor de código mobile como:
-   - **Android:** *Acode*, *Spck Editor* ou *QuickEdit*
-   - **iOS:** *Koder* ou *Textastic*
+## Seções
 
----
+- **Games:** Arcade, Nintendo, Super Nes, Mega Drive, Emuladores, Roms
+- **Galeria:** bloco inicial para suas imagens
+- **Timão:** História, Títulos, Fotos, Wallpaper
+- **Trabalho:** Claro Estoque, Claro Estoque 2, Equipamentos, Tivit
+- **Download:** Games, Trabalho, Fotos, Wallpaper
+- **Links:** os 13 links do projeto
+- **ADM:** acesso por senha; permite adicionar e remover links
+- **Contato:** formulário por e-mail e links online
 
-## 🎮 Controles
+## Carrossel
 
-### Tela Touch (Mobile)
-- **`◀` / `▶`**: Mover para esquerda e direita
-- **`▲` / `▼`**: Subir e descer escadas / **`▼`** no chão para agachar e desviar de tiros altos
-- **`A`**: Pular (também permite saltar da escada)
-- **`🗡️`**: Ataque de faca (corpo a corpo)
-- **`🚀`**: Disparar Bazuca (arma especial com munição limitada)
+Cada seção tem um carrossel com 6 imagens em ordem aleatória, sorteadas a cada vez que a página é aberta ou recarregada. As imagens vêm do `picsum.photos` (precisa de internet). Sem conexão, aparece um degradê no lugar.
 
-### Teclado (Opcional / Desktop)
-- **Setas ou `W A S D`**: Movimentação, agachar e escadas
-- **`Espaço` ou `Z`**: Pular
-- **`X` ou `J`**: Faca
-- **`C` ou `K`**: Bazuca
+## ADM
 
----
+A senha fica no topo do `script.js` (`ADM_PASSWORD`). Os links adicionados no ADM ficam salvos no navegador (localStorage).
 
-## 👾 Design e Mecânicas Implementadas
+> **Aviso:** como o site é estático, a senha fica visível no código. Ela serve para esconder a área de quem navega, mas não protege dados sensíveis.
 
-- **Resolução Retrô (480x270):** Escalonada automaticamente para telas modernas mantendo pixel art nítida (`image-rendering: pixelated`).
-- **Inimigos:**
-  - **Soldado Azul (Corredor):** Avança diretamente em direção ao jogador.
-  - **Soldado Vermelho (Atirador):** Mantém distância e dispara projéteis altos (exige agachar ou pular).
-  - **Soldado Branco (Portador):** Ao ser derrotado, deixa cair uma caixa de munição (+3 cargas de Bazuca).
-- **Verticalidade:** Plataformas elevadas (*one-way*, atravessáveis de baixo para cima) e escadas funcionais.
-- **Feedback Visual:** *Screen shake* nos impactos e sistema de partículas para explosões, golpes e coleta de itens.
+## Contato
 
----
+Para o formulário funcionar, defina o seu e-mail em `CONTACT_EMAIL` no `script.js`.
 
-## 🚀 Próximas Ideias de Expansão
+## Rodapé e versão
 
-- Substituir os retângulos coloridos por sprites em pixel art (`16x32`) usando `ctx.drawImage()`.
-- Adicionar efeitos sonoros chiptune gerados via código com `AudioContext` (Web Audio API).
-- Criar um evento de alarme e chefe/onda final ao atingir o fim da fase (`cameraX > 2800`).
+O rodapé é fixo e fica no final do `index.html`, no formato `Fernando Sato - Versão X.Y - DD/MM/AAAA HH:MM`. A cada atualização feita, a versão, a data e a hora são atualizadas aqui e no changelog abaixo.
+
+## Changelog
+
+| Versão | Data e hora | Alterações |
+|---|---|---|
+| 1.0 | 06/12/2026 19:56 | Versão inicial: 8 seções, carrosséis aleatórios, ADM com senha, rodapé fixo e README |

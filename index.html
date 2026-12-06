@@ -1,513 +1,164 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Green Beret Mobile Prototype</title>
-  <style>
-    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none; }
-    body {
-      margin: 0; background: #0a0d14; display: flex; justify-content: center;
-      align-items: center; height: 100vh; overflow: hidden; font-family: monospace;
-    }
-    canvas {
-      background: #141b29; width: 100vw; height: 100vh;
-      object-fit: contain; image-rendering: pixelated;
-    }
-    .controls {
-      position: fixed; bottom: 14px; left: 0; right: 0;
-      display: flex; justify-content: space-between; padding: 0 18px; pointer-events: none;
-    }
-    .dpad, .actions { display: flex; gap: 10px; pointer-events: auto; align-items: center; }
-    .btn {
-      width: 54px; height: 54px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16); border: 2px solid rgba(255, 255, 255, 0.35);
-      color: #fff; font-size: 18px; font-weight: bold;
-      display: flex; justify-content: center; align-items: center;
-    }
-    .btn:active, .btn.active { background: rgba(90, 210, 90, 0.45); border-color: #7fff7f; }
-    .btn-knife { background: rgba(220, 60, 60, 0.25); }
-    .btn-spec { background: rgba(230, 160, 30, 0.25); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sato</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="game" width="480" height="270"></canvas>
 
-  <!-- Controles Touch (também funciona com teclado no PC) -->
-  <div class="controls">
-    <div class="dpad">
-      <div class="btn" data-key="left">◀</div>
-      <div class="btn" data-key="down">▼</div>
-      <div class="btn" data-key="up">▲</div>
-      <div class="btn" data-key="right">▶</div>
-    </div>
-    <div class="actions">
-      <div class="btn btn-spec" data-key="special">🚀</div>
-      <div class="btn btn-knife" data-key="knife">🗡️</div>
-      <div class="btn" data-key="jump">A</div>
-    </div>
+<header class="topbar">
+  <a class="brand" href="#games">SATO</a>
+  <nav id="nav">
+    <a href="#games">Games</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#timao">Timão</a>
+    <a href="#trabalho">Trabalho</a>
+    <a href="#download">Download</a>
+    <a href="#links">Links</a>
+    <a href="#adm">ADM</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ GAMES ============ -->
+<section id="games">
+  <h2>Games</h2>
+  <div class="carousel" data-section="games"></div>
+  <div class="blocks">
+    <article class="block"><h3>Arcade</h3><p>Clássicos de fliperama.</p></article>
+    <article class="block"><h3>Nintendo</h3><p>NES, Game Boy, N64 e mais.</p></article>
+    <article class="block"><h3>Super Nes</h3><p>A era 16 bits da Nintendo.</p></article>
+    <article class="block"><h3>Mega Drive</h3><p>Os grandes jogos da Sega.</p></article>
+    <article class="block"><h3>Emuladores</h3><p>Emuladores para cada plataforma.</p></article>
+    <article class="block"><h3>Roms</h3><p>Em breve.</p></article>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section id="galeria">
+  <h2>Galeria</h2>
+  <div class="carousel" data-section="galeria"></div>
+  <div class="blocks">
+    <article class="block"><h3>Em breve</h3><p>Suas fotos e imagens aparecerão aqui.</p></article>
+  </div>
+</section>
+
+<!-- ============ TIMÃO ============ -->
+<section id="timao">
+  <h2>Timão</h2>
+  <div class="carousel" data-section="timao"></div>
+  <div class="blocks">
+    <article class="block">
+      <h3>História</h3>
+      <p>Sport Club Corinthians Paulista, fundado em 1º de setembro de 1910, no Bom Retiro, em São Paulo, por cinco operários.</p>
+    </article>
+    <article class="block">
+      <h3>Títulos</h3>
+      <ul>
+        <li>Libertadores: 2012</li>
+        <li>Mundial de Clubes: 2000 e 2012</li>
+        <li>Recopa Sul-Americana: 2013</li>
+        <li>Campeonato Brasileiro: 1990, 1998, 1999, 2005, 2011, 2015 e 2017</li>
+      </ul>
+    </article>
+    <article class="block"><h3>Fotos</h3><p>Em breve.</p></article>
+    <article class="block"><h3>Wallpaper</h3><p>Em breve.</p></article>
+  </div>
+</section>
+
+<!-- ============ TRABALHO ============ -->
+<section id="trabalho">
+  <h2>Trabalho</h2>
+  <div class="carousel" data-section="trabalho"></div>
+  <div class="blocks" id="grid-trabalho"></div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section id="download">
+  <h2>Download</h2>
+  <div class="carousel" data-section="download"></div>
+  <div class="blocks">
+    <article class="block"><h3>Games</h3><p>Em breve.</p></article>
+    <article class="block"><h3>Trabalho</h3><p>Em breve.</p></article>
+    <article class="block"><h3>Fotos</h3><p>Em breve.</p></article>
+    <article class="block"><h3>Wallpaper</h3><p>Em breve.</p></article>
+  </div>
+</section>
+
+<!-- ============ LINKS ============ -->
+<section id="links">
+  <h2>Links</h2>
+  <div class="carousel" data-section="links"></div>
+  <div class="blocks" id="grid-links"></div>
+</section>
+
+<!-- ============ ADM ============ -->
+<section id="adm">
+  <h2>ADM</h2>
+  <div class="carousel" data-section="adm"></div>
+
+  <div id="adm-lock" class="block narrow">
+    <h3>Área restrita</h3>
+    <form id="adm-form" autocomplete="off">
+      <input type="password" id="adm-pass" placeholder="Senha" inputmode="numeric" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="adm-msg" class="msg"></p>
   </div>
 
-<script>
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
+  <div id="adm-panel" hidden>
+    <div class="block">
+      <h3>Adicionar link</h3>
+      <form id="link-form" class="stack">
+        <input id="lk-name" placeholder="Nome" required>
+        <input id="lk-url" type="url" placeholder="https://..." required>
+        <select id="lk-target">
+          <option value="links">Seção Links</option>
+          <option value="trabalho">Seção Trabalho</option>
+        </select>
+        <button type="submit">Adicionar</button>
+      </form>
+      <p class="hint">Os links adicionados ficam salvos neste navegador.</p>
+    </div>
+    <div class="block">
+      <h3>Links adicionados</h3>
+      <ul id="custom-list" class="plain"></ul>
+    </div>
+    <button id="adm-logout" class="ghost">Sair do ADM</button>
+  </div>
+</section>
 
-// Estado dos inputs
-const keys = { left: false, right: false, up: false, down: false, jump: false, knife: false, special: false };
+<!-- ============ CONTATO ============ -->
+<section id="contato">
+  <h2>Contato</h2>
+  <div class="carousel" data-section="contato"></div>
+  <div class="blocks">
+    <article class="block">
+      <h3>Mensagem</h3>
+      <form id="contact-form" class="stack">
+        <input id="ct-name" placeholder="Seu nome" required>
+        <textarea id="ct-msg" rows="4" placeholder="Mensagem" required></textarea>
+        <button type="submit">Enviar por e-mail</button>
+      </form>
+    </article>
+    <article class="block">
+      <h3>Online</h3>
+      <ul class="plain">
+        <li><a href="https://github.com/satoclaro" target="_blank" rel="noopener">GitHub: satoclaro</a></li>
+        <li><a href="https://sato.gamer.gd/?i=1" target="_blank" rel="noopener">sato.gamer.gd</a></li>
+      </ul>
+    </article>
+  </div>
+</section>
 
-// Eventos Touch
-document.querySelectorAll(".btn").forEach(btn => {
-  const k = btn.dataset.key;
-  const press = (e) => { e.preventDefault(); keys[k] = true; btn.classList.add("active"); };
-  const release = (e) => { e.preventDefault(); keys[k] = false; btn.classList.remove("active"); };
-  btn.addEventListener("touchstart", press);
-  btn.addEventListener("touchend", release);
-  btn.addEventListener("touchcancel", release);
-});
+</main>
 
-// Suporte opcional a teclado (para testar em qualquer lugar)
-window.addEventListener("keydown", e => {
-  if (e.key === "ArrowLeft" || e.key === "a") keys.left = true;
-  if (e.key === "ArrowRight" || e.key === "d") keys.right = true;
-  if (e.key === "ArrowUp" || e.key === "w") keys.up = true;
-  if (e.key === "ArrowDown" || e.key === "s") keys.down = true;
-  if (e.key === " " || e.key === "z") keys.jump = true;
-  if (e.key === "x" || e.key === "j") keys.knife = true;
-  if (e.key === "c" || e.key === "k") keys.special = true;
-});
-window.addEventListener("keyup", e => {
-  if (e.key === "ArrowLeft" || e.key === "a") keys.left = false;
-  if (e.key === "ArrowRight" || e.key === "d") keys.right = false;
-  if (e.key === "ArrowUp" || e.key === "w") keys.up = false;
-  if (e.key === "ArrowDown" || e.key === "s") keys.down = false;
-  if (e.key === " " || e.key === "z") keys.jump = false;
-  if (e.key === "x" || e.key === "j") keys.knife = false;
-  if (e.key === "c" || e.key === "k") keys.special = false;
-});
+<footer class="footer">Fernando Sato - Versão 1.0 - 06/12/2026 19:56</footer>
 
-// Configurações do Mundo
-const GRAVITY = 0.45;
-const GROUND_Y = 215;
-let cameraX = 0;
-let score = 0;
-let gameOver = false;
-let screenShake = 0;
-
-// Plataformas e Escadas da Fase 1
-const platforms = [
-  { x: 0, y: GROUND_Y, w: 3200, h: 55 }, // Chão principal
-  { x: 240, y: 150, w: 180, h: 10 },
-  { x: 620, y: 145, w: 220, h: 10 },
-  { x: 1050, y: 150, w: 200, h: 10 },
-  { x: 1450, y: 140, w: 260, h: 10 }
-];
-
-const ladders = [
-  { x: 260, y: 150, w: 18, h: 65 },
-  { x: 800, y: 145, w: 18, h: 70 },
-  { x: 1070, y: 150, w: 18, h: 65 }
-];
-
-// Jogador (Boina Verde)
-const player = {
-  x: 60, y: GROUND_Y - 30, w: 14, h: 30,
-  vx: 0, vy: 0, dir: 1,
-  onGround: false, crouching: false, onLadder: false,
-  knifeTimer: 0, knifeCooldown: 0, specialCooldown: 0,
-  ammo: 3, hp: 3, invuln: 0
-};
-
-let enemies = [];
-let bullets = [];
-let drops = [];
-let particles = [];
-let spawnTimer = 0;
-
-function resetGame() {
-  player.x = 60; player.y = GROUND_Y - 30; player.vx = 0; player.vy = 0;
-  player.hp = 3; player.ammo = 3; player.invuln = 60;
-  cameraX = 0; score = 0; gameOver = false;
-  enemies = []; bullets = []; drops = []; particles = [];
-}
-
-function spawnEnemy() {
-  const fromRight = Math.random() > 0.25;
-  const ex = fromRight ? cameraX + 500 : Math.max(10, cameraX - 20);
-  const rand = Math.random();
-  let type = "runner"; // Azul: corre
-  if (rand > 0.65) type = "shooter"; // Vermelho: atira
-  else if (rand > 0.45) type = "carrier"; // Branco: dropa bazuca
-
-  enemies.push({
-    x: ex, y: GROUND_Y - 30, w: 14, h: 30,
-    dir: fromRight ? -1 : 1,
-    type, hp: 1, shootTimer: 70 + Math.random() * 50,
-    onGround: false, vy: 0
-  });
-}
-
-function addParticles(x, y, color, count = 8) {
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x, y,
-      vx: (Math.random() - 0.5) * 4,
-      vy: (Math.random() - 1) * 3,
-      life: 18 + Math.random() * 10,
-      color
-    });
-  }
-}
-
-function rectHit(a, b) {
-  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-}
-
-function update() {
-  if (gameOver) {
-    if (keys.knife || keys.jump) resetGame();
-    return;
-  }
-
-  if (screenShake > 0) screenShake--;
-  if (player.invuln > 0) player.invuln--;
-  if (player.knifeCooldown > 0) player.knifeCooldown--;
-  if (player.specialCooldown > 0) player.specialCooldown--;
-
-  // Verifica se está sobre uma escada
-  const nearLadder = ladders.find(l =>
-    player.x + player.w / 2 > l.x &&
-    player.x + player.w / 2 < l.x + l.w &&
-    player.y + player.h >= l.y &&
-    player.y <= l.y + l.h
-  );
-
-  if (nearLadder && (keys.up || (keys.down && player.y + player.h < nearLadder.y + nearLadder.h))) {
-    player.onLadder = true;
-    player.vy = 0;
-  } else if (!nearLadder) {
-    player.onLadder = false;
-  }
-
-  // Agachar
-  player.crouching = !player.onLadder && player.onGround && keys.down;
-  player.h = player.crouching ? 18 : 30;
-
-  // Movimento Horizontal
-  if (player.knifeTimer > 0) {
-    player.vx = 0; // Pausa breve ao golpear com a faca (estilo arcade)
-    player.knifeTimer--;
-  } else {
-    if (keys.left) { player.vx = -2.1; player.dir = -1; }
-    else if (keys.right) { player.vx = 2.1; player.dir = 1; }
-    else { player.vx = 0; }
-  }
-
-  // Movimento na Escada ou Gravidade
-  if (player.onLadder) {
-    player.vy = 0;
-    if (keys.up) player.y -= 1.6;
-    if (keys.down) player.y += 1.6;
-    if (keys.jump) { player.onLadder = false; player.vy = -6.5; }
-  } else {
-    if (keys.jump && player.onGround && !player.crouching) {
-      player.vy = -7.2;
-      player.onGround = false;
-    }
-    player.vy += GRAVITY;
-  }
-
-  player.x += player.vx;
-  if (player.x < cameraX) player.x = cameraX;
-
-  const prevBottom = player.y + player.h;
-  player.y += player.vy;
-  player.onGround = false;
-
-  // Colisão com Plataformas (one-way de cima para baixo)
-  if (!player.onLadder && player.vy >= 0) {
-    for (const p of platforms) {
-      if (player.x + player.w > p.x && player.x < p.x + p.w) {
-        if (prevBottom <= p.y + 4 && player.y + player.h >= p.y) {
-          player.y = p.y - player.h;
-          player.vy = 0;
-          player.onGround = true;
-        }
-      }
-    }
-  }
-
-  // Ataque de Faca
-  if (keys.knife && player.knifeCooldown === 0 && !player.onLadder) {
-    player.knifeTimer = 10;
-    player.knifeCooldown = 18;
-  }
-
-  // Arma Especial (Bazuca)
-  if (keys.special && player.specialCooldown === 0 && player.ammo > 0) {
-    player.ammo--;
-    player.specialCooldown = 25;
-    bullets.push({
-      x: player.dir === 1 ? player.x + player.w : player.x - 10,
-      y: player.y + (player.crouching ? 6 : 10),
-      w: 10, h: 5,
-      vx: player.dir * 5.2,
-      friendly: true,
-      rocket: true
-    });
-  }
-
-  // Câmera avança com o jogador
-  if (player.x - cameraX > 180) {
-    cameraX = player.x - 180;
-  }
-
-  // Hitbox da Faca
-  const knifeBox = player.knifeTimer > 0 ? {
-    x: player.dir === 1 ? player.x + player.w : player.x - 22,
-    y: player.y + 4,
-    w: 22,
-    h: 16
-  } : null;
-
-  // Spawner de Inimigos
-  spawnTimer--;
-  if (spawnTimer <= 0 && enemies.length < 5) {
-    spawnEnemy();
-    spawnTimer = 75 + Math.random() * 50;
-  }
-
-  // Atualiza Inimigos
-  for (let i = enemies.length - 1; i >= 0; i--) {
-    const e = enemies[i];
-    e.vy += GRAVITY;
-    e.y += e.vy;
-
-    for (const p of platforms) {
-      if (e.x + e.w > p.x && e.x < p.x + p.w && e.y + e.h >= p.y && e.y + e.h <= p.y + 12) {
-        e.y = p.y - e.h;
-        e.vy = 0;
-      }
-    }
-
-    const dist = Math.abs(e.x - player.x);
-    e.dir = player.x < e.x ? -1 : 1;
-
-    if (e.type === "shooter" && dist < 170) {
-      // Para e atira
-      e.shootTimer--;
-      if (e.shootTimer <= 0) {
-        e.shootTimer = 110;
-        bullets.push({
-          x: e.dir === 1 ? e.x + e.w : e.x - 6,
-          y: e.y + 10, // Tiro alto: jogador pode abaixar para desviar!
-          w: 6, h: 3,
-          vx: e.dir * 3.0,
-          friendly: false
-        });
-      }
-    } else {
-      e.x += e.dir * (e.type === "runner" ? 1.5 : 1.2);
-    }
-
-    // Dano da Faca no Inimigo
-    if (knifeBox && rectHit(knifeBox, e)) {
-      killEnemy(i);
-      continue;
-    }
-
-    // Colisão Inimigo x Jogador
-    if (player.invuln === 0 && rectHit(player, e)) {
-      damagePlayer();
-    }
-
-    // Remove inimigos muito longe atrás da câmera
-    if (e.x < cameraX - 80) enemies.splice(i, 1);
-  }
-
-  // Atualiza Projéteis
-  for (let i = bullets.length - 1; i >= 0; i--) {
-    const b = bullets[i];
-    b.x += b.vx;
-
-    if (b.friendly) {
-      let hit = false;
-      for (let j = enemies.length - 1; j >= 0; j--) {
-        if (rectHit(b, enemies[j])) {
-          killEnemy(j);
-          hit = true;
-          if (!b.rocket) break;
-        }
-      }
-      if (hit) {
-        screenShake = 6;
-        addParticles(b.x, b.y, "#ffae34", 12);
-        bullets.splice(i, 1);
-        continue;
-      }
-    } else if (player.invuln === 0 && rectHit(b, player)) {
-      damagePlayer();
-      bullets.splice(i, 1);
-      continue;
-    }
-
-    if (b.x < cameraX - 20 || b.x > cameraX + 500) bullets.splice(i, 1);
-  }
-
-  // Coleta de Drops (Munição de Bazuca)
-  for (let i = drops.length - 1; i >= 0; i--) {
-    if (rectHit(player, drops[i])) {
-      player.ammo += 3;
-      score += 200;
-      addParticles(drops[i].x, drops[i].y, "#7fff7f", 6);
-      drops.splice(i, 1);
-    }
-  }
-
-  // Partículas
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const pt = particles[i];
-    pt.x += pt.vx; pt.y += pt.vy; pt.life--;
-    if (pt.life <= 0) particles.splice(i, 1);
-  }
-}
-
-function killEnemy(index) {
-  const e = enemies[index];
-  score += 100;
-  screenShake = 3;
-  addParticles(e.x + 7, e.y + 15, "#ff5555", 10);
-  if (e.type === "carrier") {
-    drops.push({ x: e.x, y: GROUND_Y - 12, w: 12, h: 12 });
-  }
-  enemies.splice(index, 1);
-}
-
-function damagePlayer() {
-  player.hp--;
-  player.invuln = 75;
-  screenShake = 8;
-  addParticles(player.x + 7, player.y + 15, "#ffffff", 12);
-  if (player.hp <= 0) gameOver = true;
-}
-
-function draw() {
-  ctx.save();
-  if (screenShake > 0) {
-    ctx.translate((Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4);
-  }
-
-  // Céu
-  ctx.fillStyle = "#141b29";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // Montanhas simples em paralaxe
-  ctx.fillStyle = "#1e293b";
-  for (let i = 0; i < 10; i++) {
-    const mx = i * 160 - (cameraX * 0.3) % 160;
-    ctx.beginPath();
-    ctx.moveTo(mx, GROUND_Y);
-    ctx.lineTo(mx + 80, 110);
-    ctx.lineTo(mx + 160, GROUND_Y);
-    ctx.fill();
-  }
-
-  ctx.translate(-Math.floor(cameraX), 0);
-
-  // Plataformas
-  for (const p of platforms) {
-    ctx.fillStyle = p.y === GROUND_Y ? "#3b332b" : "#5c6672";
-    ctx.fillRect(p.x, p.y, p.w, p.h);
-    ctx.fillStyle = p.y === GROUND_Y ? "#4f772d" : "#8d99ae";
-    ctx.fillRect(p.x, p.y, p.w, 4);
-  }
-
-  // Escadas
-  for (const l of ladders) {
-    ctx.fillStyle = "#d9a036";
-    ctx.fillRect(l.x, l.y, 2, l.h);
-    ctx.fillRect(l.x + l.w - 2, l.y, 2, l.h);
-    for (let y = l.y + 6; y < l.y + l.h; y += 8) {
-      ctx.fillRect(l.x, y, l.w, 2);
-    }
-  }
-
-  // Drops
-  for (const d of drops) {
-    ctx.fillStyle = "#f59e0b";
-    ctx.fillRect(d.x, d.y, d.w, d.h);
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(d.x + 3, d.y + 3, 6, 6);
-  }
-
-  // Jogador (pisca se invulnerável)
-  if (player.invuln % 6 < 4) {
-    // Corpo verde
-    ctx.fillStyle = "#4e9a38";
-    ctx.fillRect(player.x, player.y + 6, player.w, player.h - 6);
-    // Cabeça
-    ctx.fillStyle = "#f1c27d";
-    ctx.fillRect(player.x + 2, player.y + 2, 10, 6);
-    // Boina Verde
-    ctx.fillStyle = "#2d5a20";
-    ctx.fillRect(player.x + 1, player.y, 12, 3);
-  }
-
-  // Visual da Faca
-  if (player.knifeTimer > 0) {
-    ctx.fillStyle = "#e2e8f0";
-    const kx = player.dir === 1 ? player.x + player.w : player.x - 20;
-    ctx.fillRect(kx, player.y + 8, 20, 4);
-  }
-
-  // Inimigos
-  for (const e of enemies) {
-    ctx.fillStyle = e.type === "runner" ? "#2b579a" : e.type === "shooter" ? "#b83227" : "#e5e7eb";
-    ctx.fillRect(e.x, e.y + 6, e.w, e.h - 6);
-    ctx.fillStyle = "#f1c27d";
-    ctx.fillRect(e.x + 2, e.y + 2, 10, 6);
-    ctx.fillStyle = "#111";
-    ctx.fillRect(e.x + 1, e.y, 12, 3);
-  }
-
-  // Projéteis
-  for (const b of bullets) {
-    ctx.fillStyle = b.rocket ? "#fbbf24" : "#ff4d4d";
-    ctx.fillRect(b.x, b.y, b.w, b.h);
-  }
-
-  // Partículas
-  for (const pt of particles) {
-    ctx.fillStyle = pt.color;
-    ctx.fillRect(pt.x, pt.y, 3, 3);
-  }
-
-  ctx.restore();
-
-  // HUD
-  ctx.fillStyle = "#fff";
-  ctx.font = "bold 12px monospace";
-  ctx.fillText(`SCORE: ${score}`, 14, 18);
-  ctx.fillText(`HP: ${"♥".repeat(Math.max(0, player.hp))}`, 150, 18);
-  ctx.fillText(`BAZUCA: ${player.ammo}`, 240, 18);
-
-  if (gameOver) {
-    ctx.fillStyle = "rgba(0,0,0,0.65)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#ff5555";
-    ctx.font = "bold 22px monospace";
-    ctx.fillText("GAME OVER", 180, 120);
-    ctx.fillStyle = "#fff";
-    ctx.font = "12px monospace";
-    ctx.fillText("Toque em A ou 🗡️ para reiniciar", 135, 145);
-  }
-}
-
-function loop() {
-  update();
-  draw();
-  requestAnimationFrame(loop);
-}
-loop();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
