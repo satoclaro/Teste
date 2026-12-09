@@ -117,7 +117,6 @@
     .status.err { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
     .status.warn { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
 
-    /* Card de Visualização em Destaque */
     .preview-card {
       background: linear-gradient(145deg, #162238 0%, #0b1220 100%);
       border: 1px solid #38bdf844;
@@ -252,7 +251,7 @@
         <button id="btnSavePlace" class="btn-save-main" type="button">Salvar local agora</button>
       </div>
 
-      <div id="statusBox" class="status">Pronto para capturar localização. Se a geolocalização estiver bloqueada por política do contentor/navegador, pode usar o registo manual abaixo.</div>
+      <div id="statusBox" class="status">Pronto para capturar localização. Endpoint Google Apps Script já pré-configurado.</div>
     </div>
 
     <div class="card">
@@ -271,10 +270,16 @@
 
     <div class="card">
       <details id="manualDetails">
-        <summary>Registo manual de coordenadas (caso o GPS esteja bloqueado neste contexto)</summary>
+        <summary>Registo manual de coordenadas (quando o GPS é bloqueado neste contêiner)</summary>
         <p class="sub" style="margin-top: 8px;">
-          Em pré-visualizações incorporadas com <code>permissions policy</code> restritiva, o navegador pode bloquear <code>geolocation</code>. Preencha latitude e longitude para guardar e visualizar no card.
+          Quando o contêiner/iframe aplica <code>permissions policy</code> restritiva ao <code>geolocation</code>, o navegador bloqueia a leitura automática do GPS. Preencha latitude e longitude (ou cole um texto/link contendo coordenadas como <code>-23.4865, -46.7254</code>) para salvar e visualizar no card.
         </p>
+        <div class="row">
+          <div class="field">
+            <label for="coordsPaste">Colar coordenadas ou link do Maps (opcional)</label>
+            <input id="coordsPaste" type="text" placeholder="Ex.: -23.4865, -46.7254" />
+          </div>
+        </div>
         <div class="row">
           <div class="field">
             <label for="manualLat">Latitude</label>
@@ -292,11 +297,11 @@
     </div>
 
     <div class="card">
-      <details>
+      <details open>
         <summary>Configuração de envio online (Webhook / Endpoint POST)</summary>
         <div class="row">
           <div class="field">
-            <label for="webhookUrl">URL do endpoint online (opcional)</label>
+            <label for="webhookUrl">URL do endpoint online (Google Apps Script / Webhook)</label>
             <input id="webhookUrl" type="url" placeholder="https://seu-endpoint.exemplo/api/visitas" />
           </div>
         </div>
@@ -305,7 +310,7 @@
           <button id="btnTestPing" class="secondary" type="button">Testar envio de teste</button>
         </div>
         <p class="sub" style="margin-top: 8px;">
-          Ao guardar um local, se uma URL HTTPS estiver configurada, a página envia um JSON via <code>POST</code>. Se o envio online falhar ou não estiver configurado, o registo continua guardado no dispositivo (<code>localStorage</code>).
+          Em Web Apps do Google Apps Script, pedidos <code>POST</code> de outro domínio (como GitHub Pages) podem falhar no <code>fetch()</code> por restrição de CORS/redirecionamento do navegador mesmo quando a implantação está ativa. A página tenta o envio padrão e, se ocorrer <code>Failed to fetch</code> em URL do Apps Script, faz fallback via <code>mode: "no-cors"</code> e <code>sendBeacon</code> para disparar o <code>POST</code> até a planilha.
         </p>
       </details>
     </div>
@@ -322,15 +327,17 @@
     </div>
 
     <footer>
-      Histórico de Locais GPS • Versão 1.3 • Atualizado em 09/12/2026 15:20
+      Histórico de Locais GPS • Versão 1.10 • Atualizado em 09/12/2026 17:56
     </footer>
   </div>
 
   <script>
+    const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyzQEKK6Mv0A5EH0UFy07xNMR-x0fDPw8WqHCLsTK_NlP7XNKHGiEl_uf3Tf4W5lCZatg/exec";
     const STORAGE_PLACES_KEY = "gps_historico_locais_v1";
     const STORAGE_WEBHOOK_KEY = "gps_historico_webhook_v1";
 
     const placeNameEl = document.getElementById("placeName");
+    const coordsPasteEl = document.getElementById("coordsPaste");
     const manualLatEl = document.getElementById("manualLat");
     const manualLngEl = document.getElementById("manualLng");
     const manualDetailsEl = document.getElementById("manualDetails");
@@ -371,7 +378,11 @@
     }
 
     function getWebhookUrl() {
-      return (localStorage.getItem(STORAGE_WEBHOOK_KEY) || "").trim();
+      const saved = localStorage.getItem(STORAGE_WEBHOOK_KEY);
+      if (saved === null) {
+        return DEFAULT_WEBHOOK_URL;
+      }
+      return saved.trim();
     }
 
     function formatDateBr(isoStr) {
@@ -387,6 +398,26 @@
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
     }
+
+    function parseCoordsFromText(text) {
+      if (!text) return null;
+      const match = String(text).match(/(-?\d{1,2}(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:[.,]\d+)?)/);
+      if (!match) return null;
+      const lat = parseFloat(match[1].replace(",", "."));
+      const lng = parseFloat(match[2].replace(",", "."));
+      if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+        return null;
+      }
+      return { lat, lng };
+    }
+
+    coordsPasteEl.addEventListener("input", () => {
+      const parsed = parseCoordsFromText(coordsPasteEl.value);
+      if (parsed) {
+        manualLatEl.value = parsed.lat;
+        manualLngEl.value = parsed.lng;
+      }
+    });
 
     function renderPreviewCard(item) {
       if (!item) {
@@ -425,7 +456,7 @@
       countBadgeEl.textContent = String(places.length);
 
       if (!places.length) {
-        historyListEl.innerHTML = '<p class="sub">Nenhum local guardado ainda. Toque em "Salvar local agora".</p>';
+        historyListEl.innerHTML = '<p class="sub">Nenhum local salvo ainda. Toque em "Salvar local agora".</p>';
         renderPreviewCard(null);
         return;
       }
@@ -462,31 +493,60 @@
       const updated = loadPlaces().filter((p) => p.id !== id);
       savePlaces(updated);
       renderHistory();
-      setStatus("Registo removido do histórico local.", "");
+      setStatus("Registro removido do histórico local.", "");
     };
 
     async function sendToWebhook(url, payload) {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) {
-        throw new Error("HTTP " + res.status);
+      const isAppsScript = url.includes("script.google.com");
+      const bodyStr = JSON.stringify(payload);
+
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": isAppsScript ? "text/plain;charset=utf-8" : "application/json"
+          },
+          body: bodyStr
+        });
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
+        return { ok: true, mode: "cors" };
+      } catch (err) {
+        if (!isAppsScript) {
+          throw err;
+        }
+        let beaconSent = false;
+        if (navigator.sendBeacon) {
+          try {
+            const blob = new Blob([bodyStr], { type: "text/plain;charset=utf-8" });
+            beaconSent = navigator.sendBeacon(url, blob);
+          } catch {}
+        }
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: bodyStr
+        });
+        return { ok: true, mode: beaconSent ? "beacon/no-cors" : "no-cors" };
       }
-      return true;
     }
 
     async function persistRecord(record, successLocalMsg, successOnlineMsg) {
       const webhook = getWebhookUrl();
       if (webhook) {
-        setStatus("A enviar para o endpoint online...", "");
+        setStatus("Enviando para o endpoint online...", "");
         try {
-          await sendToWebhook(webhook, record);
+          const result = await sendToWebhook(webhook, record);
           record.onlineSynced = true;
-          setStatus(successOnlineMsg, "ok");
+          if (result.mode !== "cors") {
+            setStatus("Salvo no dispositivo e disparado para o Google Apps Script (" + result.mode + "). Confira a planilha!", "ok");
+          } else {
+            setStatus(successOnlineMsg, "ok");
+          }
         } catch (err) {
-          setStatus("Guardado no dispositivo, mas falhou o envio online (" + err.message + ").", "err");
+          setStatus("Salvo no dispositivo, mas falhou o envio online (" + err.message + ").", "err");
         }
       } else {
         setStatus(successLocalMsg, "ok");
@@ -499,15 +559,20 @@
       renderHistory();
     }
 
+    function isPermissionsPolicyBlocked(err) {
+      const msg = (err && err.message ? err.message : "").toLowerCase();
+      return msg.includes("permissions policy") || msg.includes("disabled in this document");
+    }
+
     function captureAndSave() {
       if (!navigator.geolocation) {
         manualDetailsEl.open = true;
-        setStatus("Este navegador não suporta geolocalização. Use o registo manual abaixo.", "err");
+        setStatus("Este navegador não suporta geolocalização. Use o registro manual abaixo.", "err");
         return;
       }
 
       btnSavePlace.disabled = true;
-      setStatus("A obter coordenadas do GPS...", "");
+      setStatus("Obtendo coordenadas do GPS...", "");
 
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
@@ -524,18 +589,18 @@
 
           await persistRecord(
             record,
-            "Local guardado no histórico do navegador.",
-            "Local guardado no histórico e enviado online com sucesso!"
+            "Local salvo no histórico do navegador.",
+            "Local salvo no histórico e enviado online com sucesso!"
           );
           btnSavePlace.disabled = false;
         },
         (err) => {
           btnSavePlace.disabled = false;
           const msg = err && err.message ? err.message : "Erro desconhecido";
-          if (msg.toLowerCase().includes("permissions policy") || msg.toLowerCase().includes("disabled")) {
+          if (isPermissionsPolicyBlocked(err)) {
             manualDetailsEl.open = true;
             setStatus(
-              "Não foi possível obter a localização: " + msg + " (isto acontece quando o contentor/iframe bloqueia GPS; abra diretamente num navegador HTTPS ou use o registo manual abaixo).",
+              "Acesso automático ao GPS bloqueado neste contêiner por política de permissões (" + msg + "). Para usar o GPS automático, abra o arquivo ou URL diretamente em um navegador HTTPS (como o Chrome); para testar agora aqui, utilize o registro manual aberto abaixo.",
               "warn"
             );
           } else {
@@ -553,10 +618,12 @@
     btnSavePlace.addEventListener("click", captureAndSave);
 
     btnSaveManual.addEventListener("click", async () => {
-      const lat = parseFloat(String(manualLatEl.value).replace(",", "."));
-      const lng = parseFloat(String(manualLngEl.value).replace(",", "."));
+      const pasted = parseCoordsFromText(coordsPasteEl.value);
+      const lat = pasted ? pasted.lat : parseFloat(String(manualLatEl.value).replace(",", "."));
+      const lng = pasted ? pasted.lng : parseFloat(String(manualLngEl.value).replace(",", "."));
+
       if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-        setStatus("Introduza valores válidos de latitude (-90 a 90) e longitude (-180 a 180).", "err");
+        setStatus("Insira valores válidos de latitude (-90 a 90) e longitude (-180 a 180).", "err");
         return;
       }
       const record = {
@@ -571,15 +638,15 @@
       };
       await persistRecord(
         record,
-        "Coordenadas manuais guardadas no histórico.",
-        "Coordenadas manuais guardadas e enviadas online com sucesso!"
+        "Coordenadas manuais salvas no histórico.",
+        "Coordenadas manuais salvas e enviadas online com sucesso!"
       );
     });
 
     btnSaveConfig.addEventListener("click", () => {
       const val = webhookUrlEl.value.trim();
       localStorage.setItem(STORAGE_WEBHOOK_KEY, val);
-      setStatus(val ? "URL do endpoint guardada." : "URL removida. Modo local ativo.", "ok");
+      setStatus(val ? "URL do endpoint salva." : "URL removida. Modo local ativo.", "ok");
     });
 
     btnTestPing.addEventListener("click", async () => {
@@ -589,14 +656,18 @@
         return;
       }
       localStorage.setItem(STORAGE_WEBHOOK_KEY, val);
-      setStatus("A enviar teste POST...", "");
+      setStatus("Enviando teste POST...", "");
       try {
-        await sendToWebhook(val, {
+        const result = await sendToWebhook(val, {
           type: "ping_teste",
           timestamp: new Date().toISOString(),
           origem: "historico_locais_gps_html"
         });
-        setStatus("Teste enviado com sucesso (HTTP 2xx).", "ok");
+        if (result.mode !== "cors") {
+          setStatus("Teste disparado para o Google Apps Script (" + result.mode + "). Confira a planilha!", "ok");
+        } else {
+          setStatus("Teste enviado com sucesso (HTTP 2xx).", "ok");
+        }
       } catch (err) {
         setStatus("Falha no teste de envio: " + err.message, "err");
       }
@@ -611,7 +682,7 @@
       a.download = "historico_locais_gps.json";
       a.click();
       URL.revokeObjectURL(url);
-      setStatus("Ficheiro JSON exportado.", "ok");
+      setStatus("Arquivo JSON exportado.", "ok");
     });
 
     btnClearLocal.addEventListener("click", () => {

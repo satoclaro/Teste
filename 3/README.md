@@ -1,20 +1,22 @@
 # Histórico de Locais — Card & Visualização (GPS + Online)
 
-Este pacote contém uma aplicação web auto-contida (`index.html`) com **Card de Visualização**, captura de localização por GPS, fallback de **registo manual de coordenadas** quando a geolocalização é bloqueada pelo contentor/navegador e envio `POST` em JSON para um endpoint online quando configurado.
+Este pacote contém a aplicação web auto-contida (`index.html`) com **Card de Visualização**, captura de localização por GPS, fallback de **registro manual de coordenadas**, envio `POST` em JSON para o endpoint do **Google Apps Script** com suporte a fallback `no-cors` / `sendBeacon` e backup local via `localStorage` / exportação JSON.
+
+## Endpoint configurado
+
+- **URL do Web App (Google Apps Script):** `https://script.google.com/macros/s/AKfycbyzQEKK6Mv0A5EH0UFy07xNMR-x0fDPw8WqHCLsTK_NlP7XNKHGiEl_uf3Tf4W5lCZatg/exec`
 
 ## Arquivos incluídos
 
-- `index.html`: Página em HTML, CSS e JavaScript puro com card de visualização e alternativa manual.
-- `README.md`: Documentação de utilização, teste e configuração.
+- `index.html`: Página em HTML, CSS e JavaScript puro com envio compatível com Google Apps Script.
+- `README.md`: Documentação de uso, teste e configuração.
 
-## Como testar cada atualização
+## Como testar e verificar na planilha
 
-1. Extraia o arquivo ZIP e abra o `index.html` diretamente no navegador (ou suba para sua hospedagem HTTPS).
-2. Teste o botão **Salvar local agora** com nome/observação preenchido e também em branco.
-3. Confira se o **Card de Visualização** atualiza com os dados, coordenadas e link do **Google Maps**, e teste o botão **Ver no card** em itens antigos do histórico.
-4. Caso a geolocalização esteja bloqueada por `permissions policy` no ambiente de teste, preencha latitude/longitude na seção **Registo manual de coordenadas** e clique em **Salvar coordenadas manuais**.
-5. Se configurar um webhook/endpoint online, use **Testar envio de teste** e **Exportar JSON** para conferir o formato dos dados.
+1. Publique o script `doPost(e)` no Google Apps Script como **Aplicação web** com **Qualquer pessoa** em *Quem pode acessar*.
+2. Abra o `index.html` e toque em **Testar envio de teste** ou **Salvar local agora**.
+3. Caso o navegador bloqueie a leitura da resposta do `fetch()` por CORS entre domínios, o envio via `sendBeacon` / `no-cors` dispara o `POST` para a planilha; confira os registros na sua folha do Google Sheets.
 
 ## Versão
 
-- Versão 1.3 — Atualizado em 09/12/2026 15:20.
+- Versão 1.10 — Atualizado em 09/12/2026 17:56.
