@@ -19,4 +19,4 @@ Este pacote contém a aplicação web auto-contida (`index.html`) com **Card de 
 
 ## Versão
 
-- Versão 1.10 — Atualizado em 09/12/2026 17:56.
+- Versão 1.11 — Atualizado em 15/12/2026 01:18. Botões com efeito Specular Button (React Bits) adaptado para CSS/JS puro: vidro com brilho de borda que segue o cursor/toque, sem biblioteca.
